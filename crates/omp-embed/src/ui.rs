@@ -184,7 +184,7 @@ fn tab_accent(t: &Tokens, tab: &str) -> TabAccent {
 }
 
 // =================================================================================================
-// Canonical SolidCraft Ribbon Layout Data (from `solidcraft/docs/ribbon-layout.md`)
+// Ribbon layout data: tabs, groups and the commands they hold
 // =================================================================================================
 
 #[derive(Clone, Copy)]

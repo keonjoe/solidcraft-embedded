@@ -14,9 +14,9 @@ It is not an official SolidCraft release and is not endorsed by the SolidCraft m
 * The vendored SolidCore kernel (`solidcore/`) stays under the Apache License 2.0, with its own
   `LICENSE` and `NOTICE`.
 * `LICENSE-BRAND` is unchanged and still governs the SolidCraft name, logo, app icon and icon
-  artwork. This fork removes the brand assets (`assets/branding`, `assets/icons`, `crates/look`)
-  and replaces the application mark with a neutral placeholder; it does not grant any right to use
-  the SolidCraft name or marks.
+  artwork. This fork removes the brand assets (`assets/branding`, `assets/icons`, `crates/look`,
+  the web loading logo) and replaces the code-drawn application mark with a neutral placeholder;
+  it does not grant any right to use the SolidCraft name or marks.
 * `NOTICE` and `ATTRIBUTION.md` are kept as published upstream. Entries in `ATTRIBUTION.md` for
   files removed here no longer apply to this tree.
 
@@ -31,8 +31,11 @@ Each modified file carries a first-line notice ("Modified in the solidcraft-embe
   `viewport-gpu`, `viewport-egui`, `window-gpu`, `control-egui`, `exchange`, `mcp`, `mcp-server`,
   `craft-plugin-wasm`, `design-preview`, `display-units`, `ui-text-macros`, `space-mouse`,
   `threedx-client`, `kernel-probe`, `testkit`.
-* Documentation, test corpora and assets: `docs/`, `tests/` corpora and fixtures, `assets/`
-  (branding, app and file icons, locales, render library, fonts, samples, models).
+* Part of the documentation, test data and assets: `docs/design`, `docs/book`,
+  `docs/screenshots`; the `tests/` corpora (kernel cases, oracle, SSI corpus, action matrix,
+  fixtures); `assets/` branding, app and file icons, platform files, locales, fonts, samples and
+  models, and the web loading screen (`assets/styles/web`, which showed the SolidCraft mark).
+  The remaining `docs/`, `tests/` and `assets/` files are upstream's and unchanged.
 
 ## Changed
 

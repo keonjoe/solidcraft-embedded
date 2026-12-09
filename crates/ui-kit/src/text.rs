@@ -106,7 +106,7 @@ fn paint_text_aligned_elided(ui: &Ui, rect: egui::Rect, text: &str, font: egui::
 }
 
 /// [`egui::Painter::text`] whose vertically centred anchors (`LEFT_CENTER`, `CENTER_CENTER`,
-/// `RIGHT_CENTER`) are lifted by [`egui::galley_cap_ink_rise`], so the capitals read centred on
+/// `RIGHT_CENTER`) are lifted by [`galley_cap_ink_rise`], so the capitals read centred on
 /// `pos` the way [`centred_in`] centres them (#23399). Returns the rectangle painted in.
 pub fn paint_anchored(
     painter: &egui::Painter,
@@ -124,7 +124,7 @@ pub fn paint_anchored(
 }
 
 /// Where to paint `galley` so its capitals read centred on `centre` (#23381): egui's geometric
-/// centre of the row box, lifted by [`egui::galley_cap_ink_rise`].
+/// centre of the row box, lifted by [`galley_cap_ink_rise`].
 pub(crate) fn centred_in(painter: &egui::Painter, galley: &egui::Galley, centre: egui::Pos2) -> egui::Pos2 {
     centre - galley.size() / 2.0 - egui::vec2(0.0, crate::text::galley_cap_ink_rise(painter, galley))
 }

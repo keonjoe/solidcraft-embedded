@@ -721,13 +721,6 @@ mod tests {
         rest
     }
 
-    /// The `timeline.reorder` position for a drop on slot `slot` of the step at index `from`,
-    /// as the host application computes it: the drop slot counts the gap before step `slot`,
-    /// and the moved step leaves its own place first.
-    fn reorder_position(from: usize, slot: usize, len: usize) -> usize {
-        (if slot > from { slot - 1 } else { slot }).min(len.saturating_sub(1))
-    }
-
     /// Every drop slot of every step: reordering by `feature` id and `position` yields the
     /// order the drop describes (a drop on the gap right before or after the step moves nothing).
     #[test]
