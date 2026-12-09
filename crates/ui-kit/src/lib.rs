@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): blur planning and the 3D mouse re-export removed.
 //! The UI kit: tokenised dense controls (rows, fields, menus, panels, windows) and the components
 //! built from them (the ribbon, app bar, history bar, navigation bar, Browser, view compass,
 //! preferences window, start page, window chrome, panel runtime and theme files). Everything is drawn from plain data the host
@@ -41,8 +42,6 @@ mod actions;
 mod assistant;
 mod assistant_entry;
 mod attention;
-#[cfg(not(target_arch = "wasm32"))]
-mod blur_plan;
 mod card;
 mod checks;
 mod choice;
@@ -65,10 +64,6 @@ mod history;
 mod history_group;
 pub mod icons;
 mod intent;
-/// 3D mouse input independent of how the device is opened: HID report descriptors and reports,
-/// buttons and calibration (`solidcraft-space-mouse`), here so every host that draws with the kit
-/// reads devices the same way (#23205).
-pub use solidcraft_space_mouse as space_mouse;
 mod keyboard_focus;
 mod layout;
 mod look_chain;

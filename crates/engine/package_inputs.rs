@@ -1,11 +1,15 @@
+// Modified in the solidcraft-embedded fork (2026): workspace detection without xtask; missing optional inputs are skipped.
 //! Stage repository inputs in OUT_DIR; published packages carry the same inputs under embedded/.
 pub fn prepare() -> Result<(), Box<dyn std::error::Error>> {
     let manifest = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").ok_or("missing CARGO_MANIFEST_DIR")?);
     let output = std::path::PathBuf::from(std::env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?).join("package-inputs");
     let repository = manifest.join("../..");
-    let workspace = repository.join("Cargo.lock").is_file() && repository.join("xtask").is_dir();
+    let workspace = repository.join("Cargo.toml").is_file();
     for input in include_str!("package-inputs.txt").lines() {
         let source = if workspace { repository.join(input) } else { manifest.join("embedded").join(input) };
+        if !source.is_file() {
+            continue;
+        }
         let destination = output.join(input);
         println!("cargo:rerun-if-changed={}", source.display());
         if let Some(parent) = destination.parent() {

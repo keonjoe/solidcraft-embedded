@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): the macOS menu bar is a stub (no muda).
 //! The macOS menu bar, built from the kit's menu entries ([`Item`]) and answering with the id
 //! (and parameters) of the entry chosen, for the app to run through its own command table.
 //!
@@ -183,10 +184,10 @@ impl MenuTable {
     }
 }
 
-#[cfg(target_os = "macos")]
+#[cfg(all(target_os = "macos", feature = "native-menu"))]
 pub use native::NativeMenu;
 
-#[cfg(target_os = "macos")]
+#[cfg(all(target_os = "macos", feature = "native-menu"))]
 mod native {
     use super::{MenuBar, MenuTable, Row, System, about_label, hide_label};
     use crate::Item;

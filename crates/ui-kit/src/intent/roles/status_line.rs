@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): uses crate::text cap-height helpers instead of the patched egui ones.
 //! Classic status line. Children are ordered from the trailing edge inwards.
 use crate::{BackingTooltipExt as _, Container, Edge, Surface};
 use egui::{Color32, FontId, Rect, Sense, pos2, vec2};
@@ -77,7 +78,7 @@ fn item(ui: &mut egui::Ui, right: f32, node: &Node, text: String) -> Option<Rect
     if let Some(dot) = dot {
         painter.circle_filled(pos2(item.left() + t.space_4, item.center().y), t.space_3 + 0.5, dot);
     }
-    let rise = egui::galley_cap_ink_rise(painter, &galley);
+    let rise = crate::text::galley_cap_ink_rise(painter, &galley);
     painter.galley(pos2(item.left() + dot_width, item.center().y - galley.size().y / 2.0 - rise), galley, colour);
     let handle = match node.id.as_str() {
         "status/feature" => "status:editing",
@@ -112,7 +113,7 @@ fn menu_button(ui: &mut egui::Ui, right: f32, node: &Node, action: &Action, spok
         painter.rect_filled(button, t.control_radius, t.hover);
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
-    let text_at = pos2(button.left() + t.space_6, button.center().y - galley.size().y / 2.0 - egui::galley_cap_ink_rise(painter, &galley));
+    let text_at = pos2(button.left() + t.space_6, button.center().y - galley.size().y / 2.0 - crate::text::galley_cap_ink_rise(painter, &galley));
     painter.galley(text_at, galley, colour);
     let chevron_rect = Rect::from_center_size(pos2(button.right() - t.space_6 - chevron / 2.0, button.center().y), vec2(chevron, chevron));
     crate::dropdown_indicator(painter, chevron_rect, t.text_dim);

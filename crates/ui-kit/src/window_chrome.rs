@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): native window ownership and caption hooks of the patched egui removed.
 //! Window chrome any Craft app shares: the window's settings ([`viewport`]) and its title bar,
 //! drawn from plain inputs ([`TitleBar`]) and answering with [`WindowAction`]s for the app to run.
 //!
@@ -49,9 +50,9 @@ use solidcraft_theme::Tokens;
 pub mod caption;
 pub mod native_menu;
 
-/// Associate a native pop-out with the SolidCraft viewport that opened it.
-pub fn popout_viewport(builder: ViewportBuilder, owner: egui::ViewportId) -> ViewportBuilder {
-    builder.with_native_owner(owner)
+/// Associate a native pop-out with the viewport that opened it.
+pub fn popout_viewport(builder: ViewportBuilder, _owner: egui::ViewportId) -> ViewportBuilder {
+    builder
 }
 
 /// One caption button: as wide as the native Windows ones.
@@ -670,9 +671,9 @@ pub fn resize_zones(ui: &mut Ui) {
 // every window: at the end of each pass it publishes the bar that pass laid out, and at the start
 // of each pass it gives the UI what the system kept for itself since the window's last one.
 
-/// The native window the current viewport is shown in, where the integration tells (Windows).
-fn native_window(ctx: &egui::Context) -> Option<u64> {
-    ctx.input(|i| i.viewport().native_window)
+/// The native window the current viewport is shown in (standalone builds only).
+fn native_window(_ctx: &egui::Context) -> Option<u64> {
+    None
 }
 
 /// The current viewport's native window when the system answers for it: its title bar and frame
@@ -715,12 +716,7 @@ impl egui::Plugin for SystemCaption {
 
     // Raw input, before the pass: what the system kept for itself goes in as the input the UI
     // would otherwise have had.
-    fn input_hook(&mut self, ctx: &egui::Context, input: &mut egui::RawInput) {
-        let Some(window) = input.viewports.get(&input.viewport_id).and_then(|v| v.native_window) else { return };
-        if let Some(reported) = caption::take_reported(window) {
-            give_reported(ctx, input, &reported);
-        }
-    }
+    fn input_hook(&mut self, _ctx: &egui::Context, _input: &mut egui::RawInput) {}
 
     // Last: everything that can lie over the bar (menus, popups, windows) is laid out by now.
     fn on_end_pass(&mut self, ui: &mut Ui) {

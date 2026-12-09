@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): system clipboard reading removed (no arboard).
 //! The right-click menu of the kit's text fields (#8875): Cut, Copy, Paste and Select All, the
 //! edits Ctrl+X, Ctrl+C, Ctrl+V and Ctrl+A make, for the mouse, a pen or a touch screen.
 //!
@@ -169,11 +170,7 @@ fn clipboard_text() -> Option<String> {
     {
         TEST_CLIPBOARD.with(|c| c.borrow().clone())
     }
-    #[cfg(all(not(test), not(target_arch = "wasm32")))]
-    {
-        arboard::Clipboard::new().and_then(|mut c| c.get_text()).ok().filter(|t| !t.is_empty())
-    }
-    #[cfg(all(not(test), target_arch = "wasm32"))]
+    #[cfg(not(test))]
     {
         None
     }

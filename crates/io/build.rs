@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): rerun-if-changed is only emitted for paths that exist.
 //! What the model cache is keyed by. `SOLIDCRAFT_EVALUATION_SOURCE`: the digest of the source a
 //! design's model is computed from: the `doc` crate and every workspace crate it is built from,
 //! the vendored kernel, the patched dependencies, the locked versions of all others, the
@@ -582,10 +583,16 @@ fn main() {
     println!("cargo:rustc-env=SOLIDCRAFT_EVALUATION_CRATES={}", EVALUATION_CRATES.join(","));
     // A new commit in this checkout (or worktree) restamps the build.
     if let Some(dir) = has_git.then(|| git(&crate_dir, &["rev-parse", "--git-dir"])).flatten() {
-        println!("cargo:rerun-if-changed={}/logs/HEAD", dir.trim());
+        let head_log = PathBuf::from(dir.trim()).join("logs/HEAD");
+        if head_log.exists() {
+            println!("cargo:rerun-if-changed={}", head_log.display());
+        }
         // An edit to what computes models restamps it too: the digest carries uncommitted changes.
         for path in watched(&root) {
-            println!("cargo:rerun-if-changed={}", root.join(path).display());
+            let full = root.join(path);
+            if full.exists() {
+                println!("cargo:rerun-if-changed={}", full.display());
+            }
         }
     }
     println!("cargo:rerun-if-changed=build.rs");

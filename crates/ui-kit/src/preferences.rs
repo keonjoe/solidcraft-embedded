@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): uses crate::text cap-height helpers instead of the patched egui ones.
 //! Shared preference compositions and explanatory figures. Figures are cheap painter content,
 //! never additional application viewports; every colour and control metric comes from tokens.
 pub use super::preferences_figure_data::{paint_assembly_move, paint_direct_interaction, paint_measure_axis_distances, paint_tool_cursor};
@@ -891,7 +892,7 @@ fn centred_text_rows(p: &egui::Painter, rect: Rect, label: &str, font: FontId, i
     job.wrap.max_rows = rows;
     job.halign = egui::Align::Center;
     let galley = p.layout_job(job);
-    let rise = egui::galley_cap_ink_rise(p, &galley);
+    let rise = crate::text::galley_cap_ink_rise(p, &galley);
     p.with_clip_rect(rect).galley(rect.center() - galley.rect.center().to_vec2() - egui::vec2(0.0, rise), galley, ink);
 }
 

@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): cap-height helpers for upstream egui (no optical adjustment).
 //! Text elements for dense cards; see `docs/ui-kit.md` for tokens and usage.
 use egui::Ui;
 use solidcraft_theme::Tokens;
@@ -88,7 +89,7 @@ fn paint_text_aligned_elided(ui: &Ui, rect: egui::Rect, text: &str, font: egui::
     // Optical centring: egui centres the row box, but this font's capitals sit low in it (the
     // ascent exceeds the cap height, and a descent hangs under the baseline), so the row box
     // goes up by the measured offset and the ink reads centred (#23381).
-    let rise = egui::cap_ink_rise(ui.painter(), &font);
+    let rise = crate::text::cap_ink_rise(ui.painter(), &font);
     let shown = if middle { ellipsize_middle(ui, text, font, rect.width().max(0.0)) } else { text.to_owned() };
     let mut job = egui::text::LayoutJob::single_section(shown, format);
     job.wrap.max_width = rect.width().max(0.0);
@@ -116,7 +117,7 @@ pub fn paint_anchored(
     ink: egui::Color32,
 ) -> egui::Rect {
     let galley = painter.layout_no_wrap(text.to_string(), font, ink);
-    let rise = if anchor.y() == egui::Align::Center { egui::galley_cap_ink_rise(painter, &galley) } else { 0.0 };
+    let rise = if anchor.y() == egui::Align::Center { crate::text::galley_cap_ink_rise(painter, &galley) } else { 0.0 };
     let rect = anchor.anchor_size(pos, galley.size()).translate(egui::vec2(0.0, -rise));
     painter.galley(rect.min, galley, ink);
     rect
@@ -125,5 +126,15 @@ pub fn paint_anchored(
 /// Where to paint `galley` so its capitals read centred on `centre` (#23381): egui's geometric
 /// centre of the row box, lifted by [`egui::galley_cap_ink_rise`].
 pub(crate) fn centred_in(painter: &egui::Painter, galley: &egui::Galley, centre: egui::Pos2) -> egui::Pos2 {
-    centre - galley.size() / 2.0 - egui::vec2(0.0, egui::galley_cap_ink_rise(painter, galley))
+    centre - galley.size() / 2.0 - egui::vec2(0.0, crate::text::galley_cap_ink_rise(painter, galley))
+}
+
+/// Optical vertical centering adjustment for cap-height ink in standard upstream egui.
+pub(crate) fn galley_cap_ink_rise(_painter: &egui::Painter, _galley: &egui::Galley) -> f32 {
+    0.0
+}
+
+/// Optical vertical centering adjustment for a font id in standard upstream egui.
+pub(crate) fn cap_ink_rise(_painter: &egui::Painter, _font: &egui::FontId) -> f32 {
+    0.0
 }

@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): uses crate::text cap-height helpers instead of the patched egui ones.
 //! The application bar as components: the bar ([`show`]) and its document tabs ([`tabs`]). The bar: the app's mark and name, Home, the File button, the file
 //! actions (Save, Undo, Redo…), room for the app's quick-access buttons, and at the right Help,
 //! Settings, Report a bug, the command search's place and the version. The app describes the bar
@@ -3590,7 +3591,7 @@ pub fn tabs_with_view_drop_zones(ui: &mut egui::Ui, strip: &mut TabStrip, r: Rec
             }
             None => {
                 let name_w = g.size().x;
-                let rise = egui::galley_cap_ink_rise(ui.painter(), &g);
+                let rise = crate::text::galley_cap_ink_rise(ui.painter(), &g);
                 let y = tr.center().y - text_size.y / 2.0 - rise;
                 ui.painter().with_clip_rect(clip).galley(pos2(text_x, y), g, ink);
                 if let Some(marked) = marked.filter(|m| !m.is_empty()) {

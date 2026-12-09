@@ -1,3 +1,4 @@
+# Modified in the solidcraft-embedded fork (2026): test-only dependency on solidcraft-testkit removed.
 [package]
 name = "solidcraft-sketch"
 description = "SolidCraft sketches: points, curves, geometric constraints and dimensions, the constraint solver, and profile detection"
@@ -35,4 +36,3 @@ winreg = "0.56"
 
 [dev-dependencies]
 serde_json = { workspace = true }
-solidcraft-testkit = { workspace = true }

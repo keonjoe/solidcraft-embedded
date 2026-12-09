@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): uses crate::text cap-height helpers instead of the patched egui ones.
 //! Shared chord keycaps and the search box of Preferences' title bar and the Browser's header.
 use crate::icons;
 use egui::{FontId, Rect, Response, Sense, Stroke, Ui, pos2, vec2};
@@ -48,7 +49,7 @@ pub fn shortcut_binding(ui: &mut Ui, chord: &str, unassigned: &str, editable: bo
         let icon = Rect::from_center_size(pos2(x + t.space_12 * 0.5, rect.center().y), vec2(t.space_12, t.space_12));
         icons::paint_ink(ui.painter(), icon, "plus", ink);
         let galley = ui.painter().layout_no_wrap(unassigned.to_owned(), FontId::proportional(t.font_label), ink);
-        let rise = egui::galley_cap_ink_rise(ui.painter(), &galley);
+        let rise = crate::text::galley_cap_ink_rise(ui.painter(), &galley);
         ui.painter().galley(pos2(icon.right() + t.space_8, rect.center().y - galley.size().y / 2.0 - rise), galley, ink);
     } else {
         for part in chord_parts(chord) {

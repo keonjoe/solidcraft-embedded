@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): uses crate::text cap-height helpers instead of the patched egui ones.
 //! The Appearance page's specimens, the defaults of its hooks: the interface scale's live preview
 //! (a field, OK and a feature row), the status colours and what the colour vision modes recolour,
 //! drawn with the kit's painters. Every colour and metric comes from tokens.
@@ -23,7 +24,7 @@ pub fn scale_specimen(ui: &mut Ui, scale: f32) {
     let line_h = t.control_height * scale;
     let distance = solidcraft_ui_text::tr_label("Distance");
     let label = p.layout_no_wrap(distance.to_owned(), font.clone(), t.form_dim);
-    p.galley(origin + vec2(0.0, (line_h - label.size().y) / 2.0 - egui::galley_cap_ink_rise(&p, &label)), label.clone(), t.form_dim);
+    p.galley(origin + vec2(0.0, (line_h - label.size().y) / 2.0 - crate::text::galley_cap_ink_rise(&p, &label)), label.clone(), t.form_dim);
     let field = Rect::from_min_size(origin + vec2(label.size().x + t.space_8 * scale, 0.0), vec2((t.form_label_width + t.space_6) * scale, line_h));
     p.rect(field, t.control_radius, t.input_fill(), t.control_border_stroke(t.control_border), egui::StrokeKind::Inside);
     if let Some(bevel) = t.borders.bevel {
@@ -83,7 +84,7 @@ pub fn status_palette_sample(ui: &mut Ui, mode: ColorVision) {
                 icon,
                 ink,
             );
-            let rise = egui::galley_cap_ink_rise(ui.painter(), &galley);
+            let rise = crate::text::galley_cap_ink_rise(ui.painter(), &galley);
             ui.painter().galley(pos2(r.left() + t.space_24, r.center().y - galley.size().y / 2.0 - rise), galley, ink);
         }
     });

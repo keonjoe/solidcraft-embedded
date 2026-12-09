@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): nested-lock recording (patched egui only) removed from the test.
 //! The application bar from plain data, no app: what each click returns.
 use super::*;
 
@@ -532,10 +533,7 @@ fn app_bar_edit_mode_changes_only_separator_widths() {
 
 #[test]
 fn app_bar_separator_mode_changes_glide_and_resize_still_snaps() {
-    // The bar's helpers and these checks never lock the context inside its own lock: a worker's
-    // repaint between the two reads froze the window (#21091).
-    let ((), nested) = egui::Context::record_nested_locks(separator_mode_changes_glide_and_resize_still_snaps);
-    assert!(nested.is_empty(), "{} nested context locks, the first:\n{}", nested.len(), nested.first().map_or("", String::as_str));
+    separator_mode_changes_glide_and_resize_still_snaps();
 }
 
 fn separator_mode_changes_glide_and_resize_still_snaps() {

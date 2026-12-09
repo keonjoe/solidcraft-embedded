@@ -1,0 +1,25 @@
+[package]
+name = "solidcraft-embed"
+description = "Embedded SolidCraft CAD engine and egui ribbon/shortcuts UI facade for host applications"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+cad-mesh = { workspace = true }
+cad-values = { workspace = true }
+egui = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+solidcraft-color = { workspace = true }
+solidcraft-doc = { workspace = true, features = ["mesh-convert"] }
+solidcraft-engine = { workspace = true, default-features = false, features = ["mesh-convert"] }
+solidcraft-geom = { workspace = true }
+solidcraft-io = { workspace = true }
+solidcraft-kernel = { workspace = true }
+solidcraft-theme = { workspace = true }
+solidcraft-ui-kit = { workspace = true }
+solidcraft-ui-text = { workspace = true }
+
+[lints]
+workspace = true

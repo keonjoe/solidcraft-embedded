@@ -1,3 +1,4 @@
+// Modified in the solidcraft-embedded fork (2026): the GPU backdrop blur is always unavailable in embedded hosts.
 //! Optional viewport-only blur. Plain frames do not record markers or own effect resources.
 use egui::{Color32, Frame, Painter, Rect, Shape};
 use serde::Serialize;
@@ -228,13 +229,6 @@ impl Backdrop {
     }
 }
 
-#[cfg(not(target_arch = "wasm32"))]
-#[path = "blur_native.rs"]
-mod implementation;
-#[cfg(not(target_arch = "wasm32"))]
-pub use implementation::*;
-
-#[cfg(target_arch = "wasm32")]
 mod implementation {
     use super::*;
     #[derive(Default)]
@@ -244,7 +238,6 @@ mod implementation {
     /// A frame's blur, as the native [`State::begin`] gives it; here there is nothing to end.
     pub struct Scope;
     impl State {
-        pub fn install(&mut self, _: &egui_wgpu::RenderState, _: bool) {}
         pub fn set_radius(&mut self, radius: f32) -> Result<(), &'static str> {
             self.radius = validate_radius(radius)?;
             Ok(())
@@ -253,7 +246,7 @@ mod implementation {
             self.radius
         }
         pub fn capability(&self) -> Capability {
-            Capability::Unavailable("web compositor integration unavailable")
+            Capability::Unavailable("embedded host compositor blur disabled")
         }
         pub fn capability_for(&self, _: egui::ViewportId) -> Capability {
             self.capability()
@@ -290,5 +283,4 @@ mod implementation {
         None
     }
 }
-#[cfg(target_arch = "wasm32")]
 pub use implementation::*;

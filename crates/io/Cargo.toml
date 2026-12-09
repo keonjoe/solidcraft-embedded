@@ -1,3 +1,4 @@
+# Modified in the solidcraft-embedded fork (2026): test-only dependency on solidcraft-testkit removed.
 [package]
 # Include the ignored inputs staged by scripts/package-inputs.py before cargo package/publish.
 include = ["**"]
@@ -95,6 +96,5 @@ trash = "5.2.9"
 # The native CAD tests read and write exact shapes (`cadir` above).
 solidcraft-cadmpeg = { workspace = true, features = ["cadir"] }
 solidcraft-sketch = { workspace = true }
-solidcraft-testkit = { workspace = true }
 # Provenance tests sign with a software OpenPGP key, so they need no GnuPG or smartcard.
 rand = "0.8"
