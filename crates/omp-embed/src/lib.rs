@@ -9,8 +9,10 @@ pub mod icons;
 pub mod ui;
 
 pub use host::{
-    BodyTessSi, CommandSummary, ComponentSummary, FeatureSummary, JointSummarySi, M_TO_MM, MM_TO_M,
-    ParamSummary, SolidCraftHost, reorder_position,
+    BatchReport, BodyMeasureSi, BodyTessSi, BodyTopologySi, CommandSpecInfo, CommandSummary,
+    ComponentSummary, EdgeTopologySi, FaceTopologySi, FeatureSummary, JointSummarySi, M_TO_MM,
+    MM_TO_M, MeasureSummarySi, ParamSummary, RouteFeatureSummarySi, SolidCraftHost,
+    WeldFeatureSummarySi, reorder_position,
 };
 pub use icons::install_embed_look;
 pub use ui::{
