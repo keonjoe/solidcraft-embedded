@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Section drawing view</title>
-  <path d="M8 15L56 15L56 50L37 50L37 27L27 27L27 50L8 50Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M10 38L26 22M10 25L20 15M10 50L24 36M39 35L54 20M39 48L54 33M49 50L56 43" fill="none" stroke="#236ead" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 12 10 L 52 10 A 3 3 0 0 1 55 13 L 55 51 A 3 3 0 0 1 52 54 L 12 54 A 3 3 0 0 1 9 51 L 9 13 A 3 3 0 0 1 12 10 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 28 L 48 28 L 48 47 L 16 47 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20 46 L 32 29" fill="none" stroke="#236ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 46 L 40 29" fill="none" stroke="#236ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 46 L 48 29" fill="none" stroke="#236ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 14 20 L 50 20" fill="none" stroke="#236ead" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4 0.1 4"/>
 </svg>

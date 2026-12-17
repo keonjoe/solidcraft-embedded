@@ -1,0 +1,37 @@
+[package]
+name = "solidcraft-embed"
+description = "Embedded SolidCraft CAD engine and SolveApp editor host facade for applications that embed it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+editor-ui = [
+    "dep:egui-wgpu",
+    "dep:solidcraft-look",
+    "dep:solidcraft-ui-egui",
+]
+
+[dependencies]
+cad-mesh = { workspace = true }
+cad-values = { workspace = true }
+egui = { workspace = true }
+egui-wgpu = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+solidcraft-color = { workspace = true }
+solidcraft-doc = { workspace = true, features = ["solidcore", "mesh-convert"] }
+solidcraft-engine = { workspace = true, default-features = false, features = ["solidcore", "mesh-convert", "cadir"] }
+solidcraft-engine-app = { workspace = true, features = ["solidcore"] }
+solidcraft-geom = { workspace = true }
+solidcraft-io = { workspace = true, features = ["solidcore", "cadir"] }
+solidcraft-kernel = { workspace = true, features = ["solidcore"] }
+solidcraft-look = { workspace = true, optional = true }
+solidcraft-theme = { workspace = true }
+solidcraft-ui-egui = { workspace = true, default-features = false, features = ["solidcore", "mesh-convert", "cadir", "mas"], optional = true }
+solidcraft-ui-kit = { workspace = true }
+solidcraft-ui-text = { workspace = true }
+
+[lints]
+workspace = true

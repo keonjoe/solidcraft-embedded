@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Unfold</title>
-  <path d="M29.11 42.09L43.11 18.09" fill="none" stroke="#8e9faf" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0.1 5.2"/>
-  <path d="M7.11 42.09L29.11 42.09L56.89 42.09" fill="none" stroke="#34465b" stroke-width="11.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M7.11 42.09L29.11 42.09" fill="none" stroke="#b8c3cf" stroke-width="6.3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M29.11 42.09L56.89 42.09" fill="none" stroke="#328bd3" stroke-width="6.3" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M45.57 19.44A28 28 0 0 1 53.83 28.94" fill="none" stroke="#ffffff" stroke-width="6.45" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M56.03 34.37L51.01 29.57L57.74 27.64Z" fill="#ffffff" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M45.57 19.44A28 28 0 0 1 53.83 28.94" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M56.03 34.37L51.01 29.57L57.74 27.64Z" fill="#236ead"/>
+  <path d="M 4 40 L 22 30 L 40 40 L 22 50 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 30 L 40 20 L 58 30 L 40 40 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 30 L 40 40" fill="none" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M 43.11 14.82 A 16 16 0 0 0 16.14 16" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42.86 7.83 L 43.11 14.82 L 36.26 13.37" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

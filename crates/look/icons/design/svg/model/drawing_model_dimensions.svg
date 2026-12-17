@@ -1,5 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Model dimensions</title>
-  <path d="M20 25L44 25Q47 25 47 28L47 49Q47 52 44 52L20 52Q17 52 17 49L17 28Q17 25 20 25Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12 14L52 14M18 9L12 14L18 19M46 9L52 14L46 19M12 23L12 47M52 23L52 47" fill="none" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12 10 L 52 10 A 3 3 0 0 1 55 13 L 55 51 A 3 3 0 0 1 52 54 L 12 54 A 3 3 0 0 1 9 51 L 9 13 A 3 3 0 0 1 12 10 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26.08 24.44 L 36.79 30.62 L 26.08 36.81 L 15.36 30.62 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 15.36 30.62 L 26.08 36.81 L 26.08 49.19 L 15.36 43 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26.08 36.81 L 36.79 30.62 L 36.79 43 L 26.08 49.19 Z" fill="#8e9faf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 48 18 L 48 45" fill="none" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 51.32 40.74 L 48 45 L 44.68 40.74" fill="none" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44.68 22.26 L 48 18 L 51.32 22.26" fill="none" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

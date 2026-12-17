@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Combine</title>
-  <path d="M5 19.6L19.72 28.1L19.72 48.5L5 40Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M19.72 28.1L28.56 23L28.56 43.4L19.72 48.5Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M28.56 23L43.28 31.5L43.28 51.9L28.56 43.4Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M43.28 31.5L58 23L58 43.4L43.28 51.9Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M5 19.6L19.72 28.1L28.56 23L43.28 31.5L58 23L43.28 14.5L34.44 19.6L19.72 11.1Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 24.21 15.12 L 41.74 25.25 L 24.21 35.38 L 6.67 25.25 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 6.67 25.25 L 24.21 35.38 L 24.21 55.62 L 6.67 45.5 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24.21 35.38 L 41.74 25.25 L 41.74 45.5 L 24.21 55.62 Z" fill="#8e9faf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 41.74 11.75 L 57.33 20.75 L 41.74 29.75 L 26.15 20.75 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26.15 20.75 L 41.74 29.75 L 41.74 47.75 L 26.15 38.75 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 41.74 29.75 L 57.33 20.75 L 57.33 38.75 L 41.74 47.75 Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

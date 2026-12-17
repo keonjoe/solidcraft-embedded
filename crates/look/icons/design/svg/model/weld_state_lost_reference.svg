@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Weld reference lost</title>
-  <circle cx="22" cy="42" r="10" fill="#b9ddf8" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="42" cy="22" r="10" fill="#b9ddf8" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M30 34L34 30" fill="none" stroke="#6f879c" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 4 42 L 60 42 L 60 54 L 4 54 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 8 L 38 8 L 38 42 L 26 42 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 26 L 54 42 L 38 42 Z" fill="#328bd3" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="17" r="14" fill="#ffffff"/>
+  <path d="M 15 7 L 26 26 L 4 26 Z" fill="#b9ddf8" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 15 14 L 15 19" fill="none" stroke="#34465b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="15" cy="23" r="1.6" fill="#34465b"/>
 </svg>

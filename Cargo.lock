@@ -6546,6 +6546,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "solidcraft-embed"
+version = "0.66.0"
+dependencies = [
+ "cad-mesh",
+ "cad-values",
+ "egui",
+ "egui-wgpu",
+ "serde",
+ "serde_json",
+ "solidcraft-color",
+ "solidcraft-doc",
+ "solidcraft-engine",
+ "solidcraft-engine-app",
+ "solidcraft-geom",
+ "solidcraft-io",
+ "solidcraft-kernel",
+ "solidcraft-look",
+ "solidcraft-theme",
+ "solidcraft-ui-egui",
+ "solidcraft-ui-kit",
+ "solidcraft-ui-text",
+]
+
+[[package]]
 name = "solidcraft-engine"
 version = "0.66.0"
 dependencies = [

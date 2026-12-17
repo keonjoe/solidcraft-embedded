@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Surface texture</title>
-  <path d="M9 50L55 50" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M15 31L27 48L43 17L54 17M34 33L54 33" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12 10 L 52 10 A 3 3 0 0 1 55 13 L 55 51 A 3 3 0 0 1 52 54 L 12 54 A 3 3 0 0 1 9 51 L 9 13 A 3 3 0 0 1 12 10 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 17 31 L 25 45 L 44 17" fill="none" stroke="#236ead" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 19.5 35 L 31 35" fill="none" stroke="#236ead" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Activate</title>
-  <path d="M10 32A22 22 0 1 0 54 32A22 22 0 1 0 10 32Z" fill="#b9ddf8"/>
-  <path d="M10 32A22 22 0 1 0 54 32A22 22 0 1 0 10 32Z" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M21 33L29 41L44 24" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 32 22.5 L 55.38 36 L 32 49.5 L 8.62 36 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 8.62 36 L 32 49.5 L 32 63 L 8.62 49.5 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 49.5 L 55.38 36 L 55.38 49.5 L 32 63 Z" fill="#8e9faf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 30.05 18 L 41.74 24.75 L 30.05 31.5 L 18.36 24.75 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 18.36 24.75 L 30.05 31.5 L 30.05 42.75 L 18.36 36 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 30.05 31.5 L 41.74 24.75 L 41.74 36 L 30.05 42.75 Z" fill="#236ead" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="48" r="14" fill="#ffffff"/>
+  <circle cx="48" cy="48" r="7" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

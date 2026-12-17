@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Two distance sketch chamfer</title>
-  <path d="M12 43L12 12L31 12" fill="none" stroke="#6f879c" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M12 54L12 43L31 12L54 12" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M18 9L18 15M9 25L15 25M9 31L15 31" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="12" cy="54" r="3.07" fill="#236ead"/>
-  <circle cx="54" cy="12" r="3.07" fill="#236ead"/>
+  <path d="M 20 58 L 20 42" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 46 18 L 58 18" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20 42 L 46 18" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20 7 L 46 7" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42.06 3.92 L 46 7 L 42.06 10.08" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 23.94 10.08 L 20 7 L 23.94 3.92" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 8 18 L 8 42" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 11.08 38.06 L 8 42 L 4.92 38.06" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 4.92 21.94 L 8 18 L 11.08 21.94" fill="none" stroke="#6f879c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

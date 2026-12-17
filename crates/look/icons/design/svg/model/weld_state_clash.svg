@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Weld clashes with a part</title>
-  <path d="M6 10L38 10L38 42L6 42Z" fill="#e2e8ef"/>
-  <path d="M6 10L38 10L38 42L6 42Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M26 22L58 22L58 54L26 54Z" fill="#b8c3cf"/>
-  <path d="M26 22L58 22L58 54L26 54Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M26 22L38 22L38 42L26 42Z" fill="#328bd3"/>
-  <path d="M26 22L38 22L38 42L26 42Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 4 42 L 60 42 L 60 54 L 4 54 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 8 L 38 8 L 38 42 L 26 42 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 26 L 54 42 L 38 42 Z" fill="#328bd3" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="14" cy="18" r="14" fill="#ffffff"/>
+  <path d="M 7 11 L 21 25" fill="none" stroke="#236ead" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 21 11 L 7 25" fill="none" stroke="#236ead" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

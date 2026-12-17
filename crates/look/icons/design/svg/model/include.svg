@@ -1,15 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Include</title>
-  <path d="M11.22 24L32 36L32 60L11.22 48Z" fill="#b8c3cf"/>
-  <path d="M52.78 24L32 36L32 60L52.78 48Z" fill="#8e9faf"/>
-  <path d="M32 12L52.78 24L32 36L11.22 24Z" fill="#e2e8ef"/>
-  <path d="M32 12L52.78 24L52.78 48L32 60L11.22 48L11.22 24Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M11.22 24L32 36L52.78 24" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 36L32 60" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M11.22 24L32 36L52.78 24" fill="none" stroke="#ffffff" stroke-width="6.65" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="11.22" cy="24" r="4.27" fill="#ffffff"/>
-  <circle cx="52.78" cy="24" r="4.27" fill="#ffffff"/>
-  <path d="M11.22 24L32 36L52.78 24" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="11.22" cy="24" r="3.07" fill="#236ead"/>
-  <circle cx="52.78" cy="24" r="3.07" fill="#236ead"/>
+  <path d="M 8.62 41 L 32 54.5 L 55.38 41" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 8.62 18.5 L 32 32" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20.31 45.5 L 20.31 27.5" fill="none" stroke="#6f879c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <circle cx="8.62" cy="18.5" r="6.2" fill="#ffffff"/>
+  <circle cx="8.62" cy="18.5" r="4.2" fill="#236ead"/>
+  <circle cx="32" cy="32" r="6.2" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="4.2" fill="#236ead"/>
 </svg>

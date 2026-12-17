@@ -1,8 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Tangent plane</title>
-  <path d="M15.71 16.1L15.71 38.1A13 7.51 0 0 0 41.71 38.1L41.71 16.1Z" fill="#b8c3cf"/>
-  <path d="M33.26 16.1L33.26 45.13A13 7.51 0 0 0 41.71 38.1L41.71 16.1Z" fill="#8e9faf"/>
-  <path d="M15.71 16.1L15.71 38.1A13 7.51 0 0 0 41.71 38.1L41.71 16.1Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M15.71 16.1A13 7.51 0 1 0 41.71 16.1A13 7.51 0 1 0 15.71 16.1Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M27.51 21.41L48.29 9.41L48.29 43.41L27.51 55.41Z" fill="#b9ddf8" stroke="#236ead" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+  <path d="M 22.36 20.75 L 22.36 45.5 A 9.64 5.57 0 0 0 41.64 45.5 L 41.64 20.75 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22.36 20.75 A 9.64 5.57 0 1 1 41.64 20.75 A 9.64 5.57 0 1 1 22.36 20.75 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 6 34 L 30 48 L 30 22 L 6 8 Z" fill="#b9ddf8" stroke="#236ead" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

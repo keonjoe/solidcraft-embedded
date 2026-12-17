@@ -1,4 +1,3 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Stop response</title>
-  <path d="M20 17L44 17A3 3 0 0 1 47 20L47 44A3 3 0 0 1 44 47L20 47A3 3 0 0 1 17 44L17 20A3 3 0 0 1 20 17Z" fill="currentColor"/>
+  <path d="M 17 13 L 47 13 A 4 4 0 0 1 51 17 L 51 47 A 4 4 0 0 1 47 51 L 17 51 A 4 4 0 0 1 13 47 L 13 17 A 4 4 0 0 1 17 13 Z" fill="currentColor"/>
 </svg>

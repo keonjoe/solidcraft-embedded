@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Vertical</title>
-  <path d="M32 12.8L32 51.2" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 32 8 L 32 56" fill="none" stroke="#236ead" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 8 L 40 8" fill="none" stroke="#236ead" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 24 56 L 40 56" fill="none" stroke="#236ead" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

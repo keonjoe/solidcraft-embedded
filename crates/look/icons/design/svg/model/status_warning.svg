@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Warning</title>
-  <path d="M32 8L57 53L7 53Z" fill="#b9ddf8"/>
-  <path d="M32 8L57 53L7 53Z" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 24L32 37" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="32" cy="45" r="3" fill="#236ead"/>
+  <path d="M 32 7 L 59 55 L 5 55 Z" fill="#b9ddf8" stroke="#236ead" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 23 L 32 38" fill="none" stroke="#34465b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="46.5" r="3" fill="#34465b"/>
 </svg>

@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Pop panel out to window</title>
-  <path d="M36 18L56 18Q59 18 59 21L59 43Q59 46 56 46L36 46Q33 46 33 43L33 21Q33 18 36 18ZM9 45L9 41C9 35 13 32 20 32L27 32M22 27L27 32L22 37" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 12 L 8 12 L 8 56 L 52 56 L 52 36" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 36 L 56 8" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44.09 9.46 L 56 8 L 54.54 19.91" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

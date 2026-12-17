@@ -1,7 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Tangent through an external point</title>
-  <circle cx="21.74" cy="38.77" r="14" fill="none" stroke="#6f879c" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M53.6 8.23L28.55 55.9" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="51.74" cy="11.77" r="5.8" fill="#ffffff"/>
-  <circle cx="51.74" cy="11.77" r="3.4" fill="#236ead"/>
+  <circle cx="36" cy="42" r="15" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 4 46 L 44 4" fill="none" stroke="#236ead" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 37.08 5.02 L 44 4 L 43.32 10.97" fill="none" stroke="#236ead" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 10.92 44.98 L 4 46 L 4.68 39.03" fill="none" stroke="#236ead" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="11" cy="38.6" r="6.2" fill="#ffffff"/>
+  <circle cx="11" cy="38.6" r="4.2" fill="#236ead"/>
 </svg>

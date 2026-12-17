@@ -1,6 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Fixed</title>
-  <path d="M22.4 22.4A9.6 9.6 0 1 0 41.6 22.4A9.6 9.6 0 1 0 22.4 22.4Z" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 32L32 51.2" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M24.8 51.2L39.2 51.2" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="32" cy="18" r="9" fill="#b9ddf8" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 28 L 32 42" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 10 43 L 54 43" fill="none" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 17.7 43 L 10 53" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28.7 43 L 21 53" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 39.7 43 L 32 53" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 50.7 43 L 43 53" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

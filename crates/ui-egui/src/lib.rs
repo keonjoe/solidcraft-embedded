@@ -984,6 +984,9 @@ pub struct SolveApp {
     /// ribbon, browser, timeline and properties stay, and the host reads and replaces the
     /// design through `document.export` / `document.import`.
     pub embed_editor: bool,
+    /// The host page installs the fonts, with faces for the kit's weight families
+    /// (`ui_kit::type_face`). Installing fonts here would replace the host's own.
+    pub host_fonts: bool,
     pub session: Session,
     pub ui: UiState,
     pub(crate) shell: shell::State,
@@ -1798,6 +1801,7 @@ impl SolveApp {
             flat_view: Default::default(),
             embedded: false,
             embed_editor: false,
+            host_fonts: false,
             home: home::HomeState::default(),
             parts_library: parts_library::LibraryState::default(),
             space_mouse: Default::default(),
@@ -6313,6 +6317,9 @@ impl SolveApp {
     /// are there. Returns the frame's language; text drawn while it lives is in that language.
     /// The starting page uses it too, before the app's own frames (#1210).
     pub fn prepare_text(&mut self, ctx: &egui::Context) -> solidcraft_ui_text::LanguageScope {
+        if self.host_fonts {
+            return solidcraft_ui_text::scope(&self.preferences.language);
+        }
         // The first frames draw with the bundled faces while the system's CJK, Hangul and Thai
         // faces are read on a thread; the fonts are installed again once they are there.
         crate::fonts::load_system_fonts_in_background(ctx);

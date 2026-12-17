@@ -1,3 +1,3 @@
 | File | Author | Source | Licence |
 |---|---|---|---|
-| crates/look/icons/design/svg/model/midsurface.svg | SolidCraft contributors | two-tone modelling icon master (64 grid), original SolidCraft artwork | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/model/midsurface.svg | SolidCraft contributors | icon master drawn from analytic geometry by `crates/look/icons/design/tools/author/draw_icons.py`; no third-party artwork | MIT OR Apache-2.0 |

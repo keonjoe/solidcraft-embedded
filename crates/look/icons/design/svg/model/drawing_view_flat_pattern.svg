@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Flat pattern view</title>
-  <path d="M9 20L24 20L24 11L40 11L40 20L55 20L55 44L40 44L40 53L24 53L24 44L9 44Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M24 24L24 29M24 35L24 40M40 24L40 29M40 35L40 40" fill="none" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12 10 L 52 10 A 3 3 0 0 1 55 13 L 55 51 A 3 3 0 0 1 52 54 L 12 54 A 3 3 0 0 1 9 51 L 9 13 A 3 3 0 0 1 12 10 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 14 25 L 23 25 L 23 17 L 41 17 L 41 25 L 50 25 L 50 39 L 41 39 L 41 47 L 23 47 L 23 39 L 14 39 Z" fill="#b9ddf8" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 23 25 L 41 25" fill="none" stroke="#236ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
+  <path d="M 23 39 L 41 39" fill="none" stroke="#236ead" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
 </svg>

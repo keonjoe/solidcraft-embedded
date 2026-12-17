@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Mass not set</title>
-  <circle cx="32" cy="13" r="6" fill="none" stroke="#6f879c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M20 24L44 24L54 52L10 52Z" fill="none" stroke="#6f879c" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M 4 42 L 60 42 L 60 54 L 4 54 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 8 L 38 8 L 38 42 L 26 42 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 38 26 L 54 42 L 38 42 Z" fill="none" stroke="#236ead" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
 </svg>

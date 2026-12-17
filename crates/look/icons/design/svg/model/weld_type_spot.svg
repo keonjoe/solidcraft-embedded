@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Weld type: spot</title>
-  <path d="M22 32L58 32L58 44L22 44Z" fill="#b8c3cf"/>
-  <path d="M22 32L58 32L58 44L22 44Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M6 20L42 20L42 32L6 32Z" fill="#b8c3cf"/>
-  <path d="M6 20L42 20L42 32L6 32Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M24 32A8 8 0 1 0 40 32A8 8 0 1 0 24 32Z" fill="#328bd3"/>
-  <path d="M24 32A8 8 0 1 0 40 32A8 8 0 1 0 24 32Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 4 20 L 46 20 L 46 32 L 4 32 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 18 32 L 60 32 L 60 44 L 18 44 Z" fill="#b8c3cf" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 23 32 A 9 5.4 0 1 1 41 32 A 9 5.4 0 1 1 23 32 Z" fill="#328bd3" stroke="#236ead" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

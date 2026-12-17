@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Bodies</title>
-  <path d="M32 6 L55 19 L55 45 L32 58 L9 45 L9 19Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M9 19L32 32M55 19L32 32M32 32L32 58" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 8.12 14.52 L 28 3.05 L 47.88 14.52 L 28 26 L 8.12 14.52 L 8.12 37.48 L 28 48.95 L 47.88 37.48 L 47.88 14.52" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 28 26 L 28 48.95" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 34 L 36 59 L 42.5 53.5 L 47 62 L 52 59.5 L 47.5 51 L 56 50 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 34 L 36 59 L 42.5 53.5 L 47 62 L 52 59.5 L 47.5 51 L 56 50 Z" fill="currentColor"/>
 </svg>

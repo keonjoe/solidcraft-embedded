@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Weld symbol</title>
-  <path d="M9 49L24 29L55 29" fill="none" stroke="currentColor" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M33 29L33 14L49 29Z" fill="#b9ddf8" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 12 10 L 52 10 A 3 3 0 0 1 55 13 L 55 51 A 3 3 0 0 1 52 54 L 12 54 A 3 3 0 0 1 9 51 L 9 13 A 3 3 0 0 1 12 10 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 16 46 L 25 35 L 47 35" fill="none" stroke="#34465b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 31 35 L 31 19 L 46 35 Z" fill="#328bd3" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

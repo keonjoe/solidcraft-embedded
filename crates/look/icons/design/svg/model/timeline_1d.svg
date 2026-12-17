@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Timeline 1D</title>
-  <path d="M4 26.5L15 26.5L15 37.5L4 37.5ZM19 26.5L30 26.5L30 37.5L19 37.5ZM49 26.5L60 26.5L60 37.5L49 37.5Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M34 26.5L45 26.5L45 37.5L34 37.5Z" fill="#328bd3" stroke="#328bd3" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 4 32 L 60 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 8 25 L 20 25 L 20 39 L 8 39 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 26 25 L 38 25 L 38 39 L 26 39 Z" fill="#328bd3" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 44 25 L 56 25 L 56 39 L 44 39 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

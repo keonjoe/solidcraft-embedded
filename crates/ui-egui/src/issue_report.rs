@@ -776,7 +776,7 @@ pub fn draft_url(title: &str, body: &str) -> (String, bool) {
 }
 
 pub fn begin(app: &mut SolveApp, ctx: &egui::Context, dialog: Option<&dialogs::Dialog>, error: Option<&str>) {
-    if refused(app) || keep_open_draft(app, dialog.is_some() || error.is_some()) {
+    if app.embed_editor || refused(app) || keep_open_draft(app, dialog.is_some() || error.is_some()) {
         return;
     }
     if app.issue_report.draft.is_none() {
@@ -798,9 +798,9 @@ pub(crate) fn refused(app: &mut SolveApp) -> bool {
 }
 
 /// An error toast offers Report… only where a report can open: tickets work here, and the
-/// organization's policy hasn't turned problem reports off.
+/// organization's policy hasn't turned problem reports off. An embedding host takes its own reports.
 pub fn toast_offers_report(app: &SolveApp) -> bool {
-    app.policy.allows("problem_reports") && ticket::enabled(app)
+    !app.embed_editor && app.policy.allows("problem_reports") && ticket::enabled(app)
 }
 
 /// Reopening must not replace the reviewed context or the typing waiting for its screenshot.

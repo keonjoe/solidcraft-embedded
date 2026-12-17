@@ -1,1 +1,1 @@
-| crates/look/icons/design/svg/flat/review_mark.svg | SolidCraft contributors | Original analytic pin-with-plus icon for marking a place for review | SolidCraft Brand and Interface Licence (LICENSE-BRAND) |
+| crates/look/icons/design/svg/flat/review_mark.svg | SolidCraft contributors | icon master drawn from analytic geometry by `crates/look/icons/design/tools/author/draw_icons.py`; no third-party artwork | MIT OR Apache-2.0 |

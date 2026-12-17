@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Backing run</title>
-  <path d="M6 12L16 12L30 40L6 40Z" fill="#b8c3cf"/>
-  <path d="M6 12L16 12L30 40L6 40Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M58 12L48 12L34 40L58 40Z" fill="#b8c3cf"/>
-  <path d="M58 12L48 12L34 40L58 40Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M16 12L48 12L34 40L30 40Z" fill="#328bd3"/>
-  <path d="M16 12L48 12L34 40L30 40Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M24 40Q32 58 40 40Z" fill="#328bd3"/>
-  <path d="M24 40Q32 58 40 40Z" fill="none" stroke="#34465b" stroke-width="2.55" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 4 18 L 20 18 L 31 46 L 4 46 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 60 18 L 44 18 L 33 46 L 60 46 Z" fill="#e2e8ef" stroke="#34465b" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 20 18 L 31 46 L 33 46 L 44 18 Z" fill="#328bd3" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 22 46 A 10 8 0 0 0 42 46 Z" fill="#236ead" stroke="#236ead" stroke-width="2.55" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

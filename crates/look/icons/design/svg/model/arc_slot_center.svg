@@ -1,12 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Centre point arc slot</title>
-  <path d="M6.62 32.33A28 28 0 0 1 57.38 32.33A7 7 0 0 1 44.69 38.24A14 14 0 0 0 19.31 38.24A7 7 0 0 1 6.62 32.33Z" fill="#b9ddf8" stroke="#236ead" stroke-width="4.25" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 44.16L12.97 35.29" fill="none" stroke="#8e9faf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M32 44.16L51.03 35.29" fill="none" stroke="#8e9faf" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-  <circle cx="32" cy="44.16" r="5.8" fill="#ffffff"/>
-  <circle cx="32" cy="44.16" r="3.4" fill="#236ead"/>
-  <circle cx="12.97" cy="35.29" r="5.8" fill="#ffffff"/>
-  <circle cx="12.97" cy="35.29" r="3.4" fill="#236ead"/>
-  <circle cx="51.03" cy="35.29" r="5.8" fill="#ffffff"/>
-  <circle cx="51.03" cy="35.29" r="3.4" fill="#236ead"/>
+  <path d="M 63.13 28.2 A 38 38 0 0 0 0.87 28.2 A 8 8 0 0 0 13.98 37.38 A 22 22 0 0 1 50.02 37.38 A 8 8 0 0 0 63.13 28.2 Z" fill="#b9ddf8" stroke="#236ead" stroke-width="4.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 32 50 L 56.57 32.79" fill="none" stroke="#6f879c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <path d="M 32 50 L 7.43 32.79" fill="none" stroke="#6f879c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+  <circle cx="32" cy="50" r="6.2" fill="#ffffff"/>
+  <circle cx="32" cy="50" r="4.2" fill="#236ead"/>
 </svg>

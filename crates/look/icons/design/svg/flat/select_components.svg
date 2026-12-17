@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <title>Components</title>
-  <path d="M22.91 5.75 L41.09 16.25 L22.91 26.75 L4.72 16.25ZM4.72 16.25 L22.91 26.75 L22.91 47.75 L4.72 37.25ZM41.09 16.25 L59.28 26.75 L41.09 37.25 L22.91 26.75ZM22.91 26.75 L41.09 37.25 L41.09 58.25 L22.91 47.75ZM59.28 26.75 L41.09 37.25 L41.09 58.25 L59.28 47.75Z" fill="currentColor" stroke="currentColor" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>
-  <path d="M37.46 18.35L22.91 26.75L22.91 43.55" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 6.78 29.52 L 18 23.04 L 29.22 29.52 L 18 36 L 6.78 29.52 L 6.78 42.48 L 18 48.96 L 29.22 42.48 L 29.22 29.52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 18 36 L 18 48.96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 30.78 9.52 L 42 3.04 L 53.22 9.52 L 42 16 L 30.78 9.52 L 30.78 22.48 L 42 28.96 L 53.22 22.48 L 53.22 9.52" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 42 16 L 42 28.96" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 34 L 36 59 L 42.5 53.5 L 47 62 L 52 59.5 L 47.5 51 L 56 50 Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 36 34 L 36 59 L 42.5 53.5 L 47 62 L 52 59.5 L 47.5 51 L 56 50 Z" fill="currentColor"/>
 </svg>
