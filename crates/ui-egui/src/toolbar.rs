@@ -2210,26 +2210,16 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
         if bg.secondary_clicked() {
             crate::context_menu::open_for(app, bg.interact_pointer_pos().unwrap_or(r.left_bottom()), crate::context_menu::Target::Toolbar);
         }
-        let render = crate::render_workspace::active(app);
-        let drawing = crate::drawing_workspace::active(app) || crate::workspace::sheet_scope(app);
         let plugin_workspace = app.plugin_workspaces.active_label();
         let switcher = app_bar::Switcher {
             name: if let Some((name, _)) = plugin_workspace.as_ref() {
                 name
-            } else if render {
-                tr!(app, "ui.render")
-            } else if drawing {
-                app.tr_label("Drawing")
             } else {
                 tr!(app, "ui.design")
             },
             caption: tr!(app, "ui.ribbon_workspace"),
             icon: if let Some((_, icon)) = plugin_workspace.as_ref() {
                 icon
-            } else if render {
-                "ws_render"
-            } else if drawing {
-                "ws_drawing"
             } else {
                 "ws_design"
             },
@@ -2239,8 +2229,8 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
             floating,
             labels,
             folded,
-            stage: render,
-            accent: if render { solidcraft_theme::TabAccent::current(ui.ctx()).color } else { t.accent },
+            stage: false,
+            accent: t.accent,
             handle_rect: "workspace_switcher",
             handle_target: "ribbon:workspace",
         };
@@ -2254,10 +2244,6 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
         crate::scenario::publish_rect("toolbar", r);
         if crate::plugin_workspaces::active_id(app).is_some() {
             return crate::plugin_workspaces::ribbon(app, ui, Rect::from_min_max(pos2(ribbon_left, r.top()), r.max), folded);
-        }
-        if render {
-            crate::render_ui::stage_bar(app, ui, cards.ribbon);
-            return None;
         }
         let tab_click = ribbon_tabs(app, ui, Rect::from_min_max(pos2(ribbon_left, r.top()), pos2(r.right(), r.top() + TAB_ROW_HEIGHT)));
         if folded {

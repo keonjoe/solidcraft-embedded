@@ -6,7 +6,7 @@
 
 use serde_json::{Value, json};
 use solidcraft_engine::Session;
-use solidcraft_ui_egui::{Services, SolveApp};
+use solidcraft_ui_egui::{HostWorkspace, Services, SolveApp};
 use std::sync::Arc;
 
 use crate::host::{
@@ -160,10 +160,33 @@ impl EmbeddedCadEditor {
         Ok(())
     }
 
+    /// Configures host-provided workspaces shown alongside Design in the workspace switcher menu.
+    pub fn set_host_workspaces(&mut self, workspaces: Vec<HostWorkspace>) {
+        self.app.host_workspaces = workspaces;
+    }
+
+    /// Takes any pending host workspace switch requested from the workspace switcher menu.
+    pub fn take_host_workspace_request(&mut self) -> Option<String> {
+        self.app.take_host_workspace_request()
+    }
+
     /// Render the full embedded SolidCraft editor (ribbon, browser, timeline, 3D viewport, dialogs)
     /// inside `ui`. Returns `true` if the document changed during this frame. The host's egui style
     /// and zoom stay as they are.
     pub fn ui(&mut self, ui: &mut egui::Ui) -> bool {
+        self.ui_with_sub_ribbon(ui, 0.0, |_| {})
+    }
+
+    /// Render the full embedded SolidCraft editor inside `ui`, inserting a host-drawn strip of
+    /// `sub_ribbon_height` directly underneath SolidCraft's main CAD ribbon and above the Browser,
+    /// Timeline, and 3D viewport overlays. The host's egui style is active while `draw_sub_ribbon`
+    /// runs so host controls match the surrounding application chrome.
+    pub fn ui_with_sub_ribbon(
+        &mut self,
+        ui: &mut egui::Ui,
+        sub_ribbon_height: f32,
+        draw_sub_ribbon: impl FnOnce(&mut egui::Ui),
+    ) -> bool {
         let ctx = ui.ctx().clone();
         configure_embedded_app(&mut self.app);
         self.app.preferences.ui_scale = ctx.zoom_factor();
@@ -178,7 +201,26 @@ impl EmbeddedCadEditor {
         self.app.logic(&ctx);
         ui.set_style(ctx.global_style());
         solidcraft_ui_egui::view_windows::prepare(&mut self.app, &ctx);
-        self.app.ui(ui);
+        if sub_ribbon_height > 0.0 {
+            let mut draw = Some(draw_sub_ribbon);
+            self.app.ui_with_sub_ribbon(ui, sub_ribbon_height, |ui| {
+                let sc_styles = themes.map(|t| ctx.style_of(t));
+                let sc_style = Arc::clone(ui.style());
+                for (theme, style) in themes.into_iter().zip(&host_styles) {
+                    ctx.set_style_of(theme, Arc::clone(style));
+                }
+                ui.set_style(Arc::clone(&host_style));
+                if let Some(f) = draw.take() {
+                    f(ui);
+                }
+                for (theme, style) in themes.into_iter().zip(sc_styles) {
+                    ctx.set_style_of(theme, style);
+                }
+                ui.set_style(sc_style);
+            });
+        } else {
+            self.app.ui(ui);
+        }
         self.styles = Some(themes.map(|t| ctx.style_of(t)));
         for (theme, style) in themes.into_iter().zip(host_styles) {
             ctx.set_style_of(theme, style);

@@ -66,10 +66,14 @@ pub fn tab_label(tab: &str) -> &str {
 
 /// Workspace switching has one lifecycle for menus and automation.
 pub fn enter(app: &mut crate::SolveApp, workspace: &str) -> Result<(), String> {
+    if let Some(id) = workspace.strip_prefix("host:") {
+        app.pending_host_workspace = Some(id.to_owned());
+        return Ok(());
+    }
     if workspace.starts_with("plugin:") {
         return crate::plugin_workspaces::enter(app, workspace);
     }
-    if !matches!(workspace, "design" | "render" | "drawing") {
+    if workspace != "design" {
         return Err(tr!(app, "ui.plugin_workspace.unknown").to_owned());
     }
     // Leaving is best effort: a plugin workspace that cannot restore its layout must never trap
@@ -85,18 +89,12 @@ pub fn enter(app: &mut crate::SolveApp, workspace: &str) -> Result<(), String> {
 
 fn enter_legacy(app: &mut crate::SolveApp, workspace: &str) -> Result<(), String> {
     match workspace {
-        "drawing" => {
-            if crate::render_workspace::active(app) {
-                crate::render_workspace::enter(app, false)?;
-            }
-            crate::drawing_workspace::enter(app, true)
-        }
         "design" if crate::drawing_workspace::active(app) => crate::drawing_workspace::enter(app, false),
-        "design" | "render" => {
+        "design" => {
             crate::drawing_workspace::enter(app, false)?;
-            crate::render_workspace::enter(app, workspace == "render")
+            crate::render_workspace::enter(app, false)
         }
-        _ => Err("workspace must be design, render or drawing".into()),
+        _ => Err("workspace must be design".into()),
     }
 }
 
@@ -311,9 +309,7 @@ fn focus_workspace(app: &mut crate::SolveApp, workspace: &str) -> Result<(), Str
     }
     let kind = match workspace {
         "design" => ViewKind::Model,
-        "render" => ViewKind::Render,
-        "drawing" => ViewKind::Sheet,
-        _ => return Err("workspace must be design, render or drawing".into()),
+        _ => return Err("workspace must be design".into()),
     };
     crate::sketch_view::sync(app)?;
     let origin = app.view_windows.current_window();

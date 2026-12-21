@@ -13,6 +13,8 @@ pub mod icons;
 pub use assembly::{AssemblySi, HoldSi, MotionLinkSi};
 #[cfg(feature = "editor-ui")]
 pub use editor::{EmbeddedCadEditor, EmbeddedSelection};
+#[cfg(feature = "editor-ui")]
+pub use solidcraft_ui_egui::HostWorkspace;
 pub use host::{
     BatchReport, BodyMeasureSi, BodyTessSi, BodyTopologySi, CommandSpecInfo, CommandSummary, ComponentSummary, EdgeTopologySi, FaceTopologySi,
     FeatureSummary, JointSummarySi, M_TO_MM, MM_TO_M, MeasureSummarySi, OutlineSegSi, OutlineSi, ParamSummary,

@@ -881,33 +881,18 @@ pub fn items(app: &SolveApp, target: &Target) -> Vec<Item> {
         Target::HistoryFolder => crate::timeline::history_folder_items(app),
         Target::Timeline { feature } => crate::timeline::feature_items(app, *feature),
         Target::Workspace => {
-            let rendering = crate::render_workspace::active(app);
-            let drawing = crate::drawing_workspace::active(app) || crate::workspace::sheet_scope(app);
-            // Design, then Drawing (the owner's order), then Render: the workspaces there are. Ones still
-            // to come aren't listed.
             let plugin = crate::plugin_workspaces::active_id(app).is_some();
             let mut items = vec![
-                act("ui.workspace.design", "Design", "ws_design").with(json!({"workspace":"design"})).key(if rendering || drawing || plugin {
-                    ""
-                } else {
-                    "current"
-                }),
-                act("ui.workspace.drawing", "Drawing", "ws_drawing")
-                    .with(json!({"workspace":"drawing"}))
-                    .key(if drawing { "current" } else { "" })
-                    .on(if app.preferences.workspace_follows_view {
-                        crate::workspace::switcher_available(app)
-                    } else {
-                        app.session.active_sketch.is_none() && app.tool.is_none() && app.dialog.is_none() && !app.file_load.busy()
-                    }),
-                act("ui.workspace.render", "Render", "ws_render").with(json!({"workspace":"render"})).key(if rendering { "current" } else { "" }).on(
-                    if app.preferences.workspace_follows_view {
-                        crate::workspace::switcher_available(app)
-                    } else {
-                        crate::render_workspace::entry_open(app)
-                    },
-                ),
+                act("ui.workspace.design", "Design", "ws_design")
+                    .with(json!({"workspace":"design"}))
+                    .key(if plugin { "" } else { "current" }),
             ];
+            for hw in &app.host_workspaces {
+                items.push(
+                    act(&format!("ui.workspace.host:{}", hw.id), &hw.label, &hw.icon)
+                        .with(json!({ "workspace": format!("host:{}", hw.id) })),
+                );
+            }
             items.extend(crate::plugin_workspaces::switcher_items(app));
             items
         }
@@ -3202,8 +3187,9 @@ pub fn run_item(app: &mut SolveApp, item: &Item, at: Pos2) {
                 app.preferences.library_sort = sort;
             }
         }
-        id if matches!(id, "ui.workspace" | "ui.workspace.design" | "ui.workspace.render" | "ui.workspace.drawing")
-            || id.starts_with("ui.workspace.plugin:") =>
+        id if matches!(id, "ui.workspace" | "ui.workspace.design")
+            || id.starts_with("ui.workspace.plugin:")
+            || id.starts_with("ui.workspace.host:") =>
         {
             let result = p.get("workspace").and_then(Value::as_str).map_or(Ok(()), |workspace| crate::workspace::enter(app, workspace));
             if let Err(error) = result {
@@ -4098,7 +4084,7 @@ fn show_menu(app: &mut SolveApp, ctx: &egui::Context) {
         item.submenu_action = item.id == "ui.appearance";
     }
     if target == Target::Workspace {
-        list = workspace_rows(list);
+        list = workspace_rows(app, list);
     }
     let pointer = ctx.pointer_hover_pos();
     let just_opened = !std::mem::replace(&mut app.menu.shown, true);
@@ -4209,8 +4195,6 @@ fn workspace_style(item: &Item) -> Option<WorkspaceStyle> {
     }
     let (slug, description, tabs, ramp) = match item.label.as_str() {
         "Design" => ("design", "ui.workspace_design_description", "ui.workspace_design_tabs", None),
-        "Render" => ("render", "ui.workspace_render_description", "ui.workspace_render_tabs", Some(solidcraft_theme::AccentRamp::Render)),
-        "Drawing" => ("drawing", "ui.workspace_drawing_description", "ui.workspace_drawing_tabs", None),
         _ => return None,
     };
     Some(WorkspaceStyle { slug, description, tabs, ramp })
@@ -4218,9 +4202,24 @@ fn workspace_style(item: &Item) -> Option<WorkspaceStyle> {
 
 /// The workspace menu's rows: its heading, then each workspace as a large row with its
 /// description, its ribbon tabs and a Current badge on the one you are in.
-fn workspace_rows(list: Vec<Item>) -> Vec<Item> {
+fn workspace_rows(app: &SolveApp, list: Vec<Item>) -> Vec<Item> {
     let mut rows = vec![Item::heading(tr!("ui.ribbon_workspace"))];
     rows.extend(list.into_iter().map(|mut item| {
+        if let Some(id) = item
+            .params
+            .as_ref()
+            .and_then(|params| params.get("workspace"))
+            .and_then(Value::as_str)
+            .and_then(|ws| ws.strip_prefix("host:"))
+            && let Some(hw) = app.host_workspaces.iter().find(|w| w.id == id)
+        {
+            item.aliases.push(format!("workspace:menu:{}", hw.id));
+            return item.detail(crate::ui_kit::ItemDetail {
+                lines: vec![hw.description.clone(), hw.tabs.clone()],
+                badge: None,
+                ramp: None,
+            });
+        }
         let Some(style) = workspace_style(&item) else { return item };
         item.aliases.push(format!("workspace:menu:{}", style.slug));
         // Translate each tab even when this composed message falls back to English.

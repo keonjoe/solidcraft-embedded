@@ -1776,13 +1776,21 @@ impl crate::SolveApp {
         } else {
             None
         };
-        let cards = if !self.embedded {
+        let mut cards = if !self.embedded {
             let cards = crate::toolbar::shell_cards(self, placement);
             placement.min.y = cards.bottom.min(placement.bottom()).max(placement.top());
             vec![cards.workspace, cards.ribbon]
         } else {
             Vec::new()
         };
+        if !self.embedded && self.embed_sub_ribbon_height > 0.0 {
+            let h = self.embed_sub_ribbon_height.min(placement.height().max(0.0));
+            let strip = egui::Rect::from_min_max(placement.min, egui::pos2(placement.right(), placement.top() + h));
+            placement.min.y = strip.bottom();
+            if strip.is_positive() && strip.is_finite() {
+                cards.push(strip);
+            }
+        }
         let gap = crate::ui_kit::Container::new(ui.ctx(), crate::ui_kit::Surface::Panel).gap();
         placement.min.x += gap.min(placement.width() / 2.0);
         placement.max.x -= gap.min(placement.width());
@@ -1840,7 +1848,7 @@ impl crate::SolveApp {
 
     /// The caller keeps the app bar, ribbon, existing
     /// viewport/navigation and late feature/system overlays in their normal flow.
-    pub(crate) fn universal_workspace_ui(&mut self, ui: &mut egui::Ui) {
+    pub(crate) fn universal_workspace_ui(&mut self, ui: &mut egui::Ui, sub_ribbon: Option<&mut dyn FnMut(&mut egui::Ui)>) {
         // Capture before either ribbon or bottom chrome consumes root layout.
         // Rendering and picking always share this full domain below the app bar.
         let render_domain = ui.available_rect_before_wrap();
@@ -1904,6 +1912,21 @@ impl crate::SolveApp {
         crate::status_bar::show(self, ui);
         if !self.embedded {
             crate::toolbar::toolbar(self, ui);
+            if let Some(draw_sub_ribbon) = sub_ribbon {
+                let before = ui.available_rect_before_wrap();
+                draw_sub_ribbon(ui);
+                let after = ui.available_rect_before_wrap();
+                if after.top() > before.top() {
+                    let strip = egui::Rect::from_min_max(before.min, egui::pos2(before.right(), after.top()));
+                    if strip.is_positive() && strip.is_finite() {
+                        if self.embed_sub_ribbon_height > 0.0 && self.shell.cards.len() >= 3 {
+                            self.shell.cards[2] = strip;
+                        } else {
+                            self.shell.cards.push(strip);
+                        }
+                    }
+                }
+            }
         }
         crate::ui_kit::Container::new(ui.ctx(), crate::ui_kit::Surface::Viewport)
             .central()

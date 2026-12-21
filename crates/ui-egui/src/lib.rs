@@ -408,7 +408,9 @@ pub(crate) mod quick_menu;
 pub mod recovery_ui;
 pub mod ref_images;
 pub(crate) mod refused_part;
+#[allow(dead_code)]
 mod render_ui;
+#[allow(dead_code)]
 pub mod render_workspace;
 pub mod resume_ui;
 mod review_pins;
@@ -961,6 +963,23 @@ pub struct GraphicsRecovery {
     pub lose_device: bool,
 }
 
+/// A host-provided workspace entry shown alongside Design in the workspace switcher menu.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HostWorkspace {
+    pub id: String,
+    pub label: String,
+    pub icon: String,
+    pub description: String,
+    pub tabs: String,
+}
+
+impl SolveApp {
+    /// Takes any pending host workspace switch requested from the workspace switcher menu.
+    pub fn take_host_workspace_request(&mut self) -> Option<String> {
+        self.pending_host_workspace.take()
+    }
+}
+
 pub struct SolveApp {
     notice_frame: notice_host::NoticeFrame,
     ui_runtime: ui_intent::Runtime<SolveApp>,
@@ -987,6 +1006,12 @@ pub struct SolveApp {
     /// The host page installs the fonts, with faces for the kit's weight families
     /// (`ui_kit::type_face`). Installing fonts here would replace the host's own.
     pub host_fonts: bool,
+    /// Host-provided workspace entries shown alongside Design in the workspace switcher menu.
+    pub host_workspaces: Vec<HostWorkspace>,
+    /// Pending host workspace id chosen from the workspace switcher menu.
+    pub(crate) pending_host_workspace: Option<String>,
+    /// Height reserved directly beneath the main ribbon for a host-drawn sub-ribbon strip.
+    pub(crate) embed_sub_ribbon_height: f32,
     pub session: Session,
     pub ui: UiState,
     pub(crate) shell: shell::State,
@@ -1802,6 +1827,9 @@ impl SolveApp {
             embedded: false,
             embed_editor: false,
             host_fonts: false,
+            host_workspaces: Vec::new(),
+            pending_host_workspace: None,
+            embed_sub_ribbon_height: 0.0,
             home: home::HomeState::default(),
             parts_library: parts_library::LibraryState::default(),
             space_mouse: Default::default(),
@@ -6384,6 +6412,26 @@ impl SolveApp {
 
     /// Lay out the whole window.
     pub fn ui(&mut self, ui: &mut egui::Ui) {
+        self.ui_inner(ui, None);
+    }
+
+    /// Lay out the whole window, reserving `sub_ribbon_height` directly beneath the main ribbon
+    /// for a host-drawn strip above the workspace panels and viewport controls.
+    pub fn ui_with_sub_ribbon(&mut self, ui: &mut egui::Ui, sub_ribbon_height: f32, draw_sub_ribbon: impl FnOnce(&mut egui::Ui)) {
+        let prev = self.embed_sub_ribbon_height;
+        self.embed_sub_ribbon_height = if sub_ribbon_height.is_finite() { sub_ribbon_height.max(0.0) } else { 0.0 };
+        let mut draw = Some(draw_sub_ribbon);
+        let mut cb = |ui: &mut egui::Ui| {
+            if let Some(f) = draw.take() {
+                f(ui);
+            }
+        };
+        let slot = (self.embed_sub_ribbon_height > 0.0).then_some(&mut cb as &mut dyn FnMut(&mut egui::Ui));
+        self.ui_inner(ui, slot);
+        self.embed_sub_ribbon_height = prev;
+    }
+
+    fn ui_inner(&mut self, ui: &mut egui::Ui, sub_ribbon: Option<&mut dyn FnMut(&mut egui::Ui)>) {
         frame_watch::ui_begins(self);
         let host = self.view_windows.current_window();
         let opening_host = self.view_windows.opening_host(Some(host));
@@ -6421,7 +6469,7 @@ impl SolveApp {
         semantic_content::begin(self, ui.ctx());
         #[cfg(not(target_arch = "wasm32"))]
         plugin_tint::begin(self, ui.ctx());
-        self.cad_ui(ui, &mut report_input);
+        self.cad_ui(ui, &mut report_input, sub_ribbon);
         semantic_content::finalize(self, ui.ctx());
         #[cfg(not(target_arch = "wasm32"))]
         if !self.view_windows.is_child() {
@@ -6461,7 +6509,12 @@ impl SolveApp {
     }
 
     /// Renders the main CAD workspace UI including ribbon, sidebar browser, timeline, and 3D viewport.
-    fn cad_ui(&mut self, ui: &mut egui::Ui, report_input: &mut Option<issue_report::CadInput>) {
+    fn cad_ui(
+        &mut self,
+        ui: &mut egui::Ui,
+        report_input: &mut Option<issue_report::CadInput>,
+        sub_ribbon: Option<&mut dyn FnMut(&mut egui::Ui)>,
+    ) {
         if self.embedded {
             self.ui.layout = ui_kit::LayoutMode::Docked;
             self.home.open = false;
@@ -6566,7 +6619,7 @@ impl SolveApp {
         // Populate expression completions before dialogs/editors draw only when a focused box is
         // actively receiving identifier-editing input (#24011).
         params_dialog::publish_if_typing(self, ui.ctx());
-        self.universal_workspace_ui(ui);
+        self.universal_workspace_ui(ui, sub_ribbon);
         semantic_content::finalize(self, ui.ctx());
         browser::editors(self, ui);
         if render_workspace::active(self) {
