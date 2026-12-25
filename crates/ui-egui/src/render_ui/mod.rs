@@ -1,4 +1,5 @@
 //! Render shell composition; all hosting and chrome belong to the shared kit.
+#![allow(dead_code)]
 use crate::ui_kit::BackingTooltipExt as _;
 use crate::{
     SolveApp,

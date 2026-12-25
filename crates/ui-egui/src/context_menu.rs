@@ -893,7 +893,9 @@ pub fn items(app: &SolveApp, target: &Target) -> Vec<Item> {
                         .with(json!({ "workspace": format!("host:{}", hw.id) })),
                 );
             }
-            items.extend(crate::plugin_workspaces::switcher_items(app));
+            if !app.embed_editor {
+                items.extend(crate::plugin_workspaces::switcher_items(app));
+            }
             items
         }
         Target::Units => crate::prefs::UNITS

@@ -38,6 +38,7 @@ pub(crate) fn blur(app: &SolveApp) -> bool {
 
 /// The GPU path tracer's setup is offered to Render ([`SolveApp::adopt_wgpu`]): not in safe
 /// graphics mode, where Render draws with its other image methods.
+#[allow(dead_code)]
 pub(crate) fn path_tracer(app: &SolveApp) -> bool {
     !app.safe_graphics
 }

@@ -12,6 +12,7 @@ pub(super) fn enabled() -> bool {
     opt_in("SOLIDCRAFT_EXPERIMENTAL_PENUMBRA")
 }
 
+#[cfg(feature = "render-workspace")]
 fn make_host() -> Result<solidcraft_engine::render::job::ImageHost, String> {
     let host = if opt_in("SOLIDCRAFT_EXPERIMENTAL_PENUMBRA_TILED_FINAL") {
         solidcraft_gpu::wavefront::tiled_final_host()
@@ -19,6 +20,11 @@ fn make_host() -> Result<solidcraft_engine::render::job::ImageHost, String> {
         solidcraft_gpu::wavefront::automatic_host()
     };
     host.map_err(|e| e.to_string())
+}
+
+#[cfg(not(feature = "render-workspace"))]
+fn make_host() -> Result<solidcraft_engine::render::job::ImageHost, String> {
+    Err("render workspace is disabled in this build".into())
 }
 
 fn ready(app: &SolveApp) -> bool {

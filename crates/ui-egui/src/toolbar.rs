@@ -64,7 +64,8 @@ pub(crate) fn panel_shown(app: &SolveApp, tab: &str, panel: &str) -> bool {
 
 pub use crate::ribbon::TAB_ROW_HEIGHT;
 pub const RIBBON_HEIGHT: f32 = TAB_ROW_HEIGHT + GROUP_HEIGHT + 1.0;
-pub(crate) const WORKSPACE_WIDTH: f32 = 88.0;
+pub(crate) const WORKSPACE_WIDTH: f32 = 104.0;
+pub(crate) const SECONDARY_SWITCHER_WIDTH: f32 = 104.0;
 
 /// The same height drives shell reservations and ribbon painting in either layout.
 pub(crate) fn ribbon_height(labels: bool) -> f32 {
@@ -2187,9 +2188,28 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
     let group_height = if labels { GROUP_HEIGHT } else { ICON_GROUP_HEIGHT };
     let RibbonShape { floating, cards, r, ws, folded } = shape;
     {
-        let ribbon_left = if floating { cards.ribbon.left() } else { ws.right() };
+        let sec_data = app.host_secondary_switcher.clone();
+        let gap = if floating { Container::for_layout(layout, Surface::Chrome).gap() } else { 0.0 };
+        let sec_rect = sec_data.as_ref().map(|_| {
+            Rect::from_min_size(pos2(ws.right() + gap, ws.top()), vec2(SECONDARY_SWITCHER_WIDTH, ws.height()))
+        });
+        let ribbon_card = if let Some(sr) = sec_rect {
+            Rect::from_min_max(pos2((sr.right() + gap).min(cards.ribbon.right()), cards.ribbon.top()), cards.ribbon.max)
+        } else {
+            cards.ribbon
+        };
+        let ribbon_left = if floating {
+            ribbon_card.left()
+        } else {
+            sec_rect.map_or(ws.right(), |sr| sr.right())
+        };
         if floating {
-            for card in [ws, cards.ribbon] {
+            let mut floating_cards = vec![ws];
+            if let Some(sr) = sec_rect {
+                floating_cards.push(sr);
+            }
+            floating_cards.push(ribbon_card);
+            for card in floating_cards {
                 let fill =
                     if crate::render_workspace::active(app) && card == ws { solidcraft_theme::TabAccent::current(ui.ctx()).soft } else { t.toolbar };
                 let frame = host.frame(ui.ctx(), fill, crate::frame::Side::Left);
@@ -2198,15 +2218,19 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
                 ui.interact(card, ui.scope_id().with(("shell_card", card.left().to_bits())), Sense::click_and_drag());
             }
             if !crate::render_workspace::active(app) {
-                crate::scenario::publish_rect("ribbon:card", cards.ribbon);
+                crate::scenario::publish_rect("ribbon:card", ribbon_card);
             }
         }
-        app.shell.cards = vec![ws, Rect::from_min_max(pos2(ribbon_left, r.top()), r.max)];
+        app.shell.cards = if let Some(sr) = sec_rect {
+            vec![ws, sr, Rect::from_min_max(pos2(ribbon_left, r.top()), r.max)]
+        } else {
+            vec![ws, Rect::from_min_max(pos2(ribbon_left, r.top()), r.max)]
+        };
         if crate::render_workspace::active(app) {
             ui.set_clip_rect(ui.clip_rect().intersect(r));
         }
         let painter = ui.painter().clone();
-        let bg = ui.interact(if floating { cards.ribbon } else { r }, ui.scope_id().with("toolbar_bg"), Sense::click());
+        let bg = ui.interact(if floating { ribbon_card } else { r }, ui.scope_id().with("toolbar_bg"), Sense::click());
         if bg.secondary_clicked() {
             crate::context_menu::open_for(app, bg.interact_pointer_pos().unwrap_or(r.left_bottom()), crate::context_menu::Target::Toolbar);
         }
@@ -2240,6 +2264,25 @@ fn ribbon_contents(app: &mut SolveApp, ui: &mut egui::Ui, shape: RibbonShape) ->
         }
         if let Some(at) = click.options {
             crate::context_menu::open_for(app, at, crate::context_menu::Target::WorkspaceOptions);
+        }
+        if let (Some(sec), Some(sr)) = (sec_data.as_ref(), sec_rect) {
+            let sec_sw = app_bar::Switcher {
+                name: &sec.name,
+                caption: &sec.caption,
+                icon: &sec.icon,
+                tip: &sec.tip,
+                open: sec.open,
+                floating,
+                labels,
+                folded,
+                stage: false,
+                accent: t.accent,
+                handle_rect: "host_secondary_switcher",
+                handle_target: "ribbon:host_secondary",
+            };
+            if app_bar::secondary_switcher(ui, &sec_sw, sr) {
+                app.host_secondary_switcher_clicked = Some(sr);
+            }
         }
         crate::scenario::publish_rect("toolbar", r);
         if crate::plugin_workspaces::active_id(app).is_some() {

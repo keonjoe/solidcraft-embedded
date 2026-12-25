@@ -8,6 +8,11 @@ license.workspace = true
 [lints]
 workspace = true
 
+[features]
+default = ["path-tracer"]
+# GPU path tracer and wavefront renderer modules (`path`, `wavefront`).
+path-tracer = ["dep:solidcraft-render"]
+
 [dependencies]
 solidcraft-viewport-gpu = { workspace = true }
 solidcraft-viewport = { workspace = true }
@@ -15,7 +20,7 @@ robust = "1.2"
 solidcraft-color = { workspace = true }
 solidcraft-geom = { workspace = true }
 solidcraft-kernel-api = { workspace = true }
-solidcraft-render = { workspace = true }
+solidcraft-render = { workspace = true, optional = true }
 wgpu = { workspace = true }
 log = { workspace = true }
 thiserror = { workspace = true }

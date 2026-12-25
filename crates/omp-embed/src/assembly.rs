@@ -77,7 +77,7 @@ fn row(m: &Mat, i: usize) -> [f64; 3] {
 
 /// The joints of the design with their frames where the parts stand. A joint inside a component
 /// that is placed several times appears once per placement.
-pub(crate) fn joints_si(session: &Session) -> Vec<JointSummarySi> {
+pub fn joints_si(session: &Session) -> Vec<JointSummarySi> {
     let doc = &session.doc;
     let state = session.model.state();
     let places = doc.placements();

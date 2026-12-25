@@ -1,4 +1,5 @@
 //! Integrated product preview. Shares the installed device/pipelines, not Design's scene policy.
+#![allow(dead_code)]
 
 use crate::ui_kit::BackingTooltipExt as _;
 use solidcraft_engine::geom::prelude::*;

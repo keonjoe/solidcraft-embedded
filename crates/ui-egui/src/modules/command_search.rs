@@ -98,6 +98,18 @@ pub(crate) fn command_score(q: &str, label: &str) -> u32 {
 pub type SearchMatch = (&'static str, &'static str, &'static str, Option<(&'static str, &'static str)>);
 
 fn available_in_workspace(app: &SolveApp, id: &str) -> bool {
+    if app.embed_editor
+        && (id.starts_with("render.")
+            || id.starts_with("drawing.")
+            || id.starts_with("plugin.")
+            || id.starts_with("workshop.")
+            || id.starts_with("easyprint.")
+            || id.starts_with("ai.")
+            || id.starts_with("update.")
+            || matches!(id, "file.new" | "file.open" | "file.save" | "file.save_as" | "file.close"))
+    {
+        return false;
+    }
     if crate::drawing_workspace::active(app) {
         id.starts_with("drawing.") || matches!(id, "assembly.bom" | "sheet.flat_pattern" | "document.metadata")
     } else {

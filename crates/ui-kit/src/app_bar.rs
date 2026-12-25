@@ -3998,6 +3998,59 @@ pub fn switcher(ui: &mut egui::Ui, data: &Switcher, ws: Rect) -> SwitcherClick {
     SwitcherClick { picked, options }
 }
 
+/// Draws a secondary dropdown switcher beside the primary workspace switcher (same height,
+/// typography and hover treatment, without the primary top accent bar). Returns whether it was
+/// clicked.
+pub fn secondary_switcher(ui: &mut egui::Ui, data: &Switcher, rect: Rect) -> bool {
+    let t = Tokens::get();
+    let painter = ui.painter().clone();
+    let resp = ui.interact(rect, ui.scope_id().with(data.handle_rect), Sense::click());
+    if resp.hovered() || data.open {
+        painter.rect_filled(rect, if data.floating { t.radius_lg } else { 0 }, t.hover);
+    }
+    if !data.floating {
+        t.secondary_line(&painter, [rect.right_top(), rect.right_bottom()], t.border);
+    }
+    let name_room = (rect.width() - 2.0 * t.space_8).max(0.0);
+    let caption_room = (rect.width() - 2.0 * t.space_8 - t.space_12).max(0.0);
+    if data.folded {
+        let galley = egui::WidgetText::from(egui::RichText::new(data.name).size(t.font_button).color(t.text)).into_galley(
+            ui,
+            Some(egui::TextWrapMode::Truncate),
+            caption_room,
+            egui::TextStyle::Button,
+        );
+        let label_width = galley.size().x;
+        crate::ribbon::galley_at(ui, pos2(rect.center().x - 6.0, rect.center().y + 1.0), galley, t.text);
+        crate::ribbon::dropdown_arrow(&painter, pos2(rect.center().x - 6.0 + label_width / 2.0 + 7.0, rect.center().y + 1.5), t.text_dim);
+    } else {
+        let labels = data.labels;
+        let icon = Rect::from_center_size(pos2(rect.center().x, rect.top() + if labels { 39.0 } else { 25.0 }), vec2(26.0, 26.0));
+        crate::icons::paint_icon(&painter, icon, data.icon, 1.0);
+        let name_galley = egui::WidgetText::from(egui::RichText::new(data.name).size(t.font_button).strong().color(t.text)).into_galley(
+            ui,
+            Some(egui::TextWrapMode::Truncate),
+            name_room,
+            egui::TextStyle::Button,
+        );
+        crate::ribbon::galley_at(ui, pos2(rect.center().x, rect.top() + if labels { 69.0 } else { 50.0 }), name_galley, t.text);
+        let cap_galley = egui::WidgetText::from(egui::RichText::new(data.caption).size(t.font_small).color(t.text_dim)).into_galley(
+            ui,
+            Some(egui::TextWrapMode::Truncate),
+            caption_room,
+            egui::TextStyle::Button,
+        );
+        let label_width = cap_galley.size().x;
+        crate::ribbon::galley_at(ui, pos2(rect.center().x - 6.0, rect.top() + if labels { 89.0 } else { 70.0 }), cap_galley, t.text_dim);
+        let arrow = pos2(rect.center().x - 6.0 + label_width / 2.0 + 7.0, rect.top() + if labels { 89.5 } else { 70.5 });
+        crate::ribbon::dropdown_arrow(&painter, arrow, t.text_dim);
+    }
+    let picked = resp.backing_on_hover_text(data.tip).clicked();
+    solidcraft_ui_registry::publish_rect(data.handle_rect, rect);
+    solidcraft_ui_registry::publish_target(data.handle_target, rect);
+    picked
+}
+
 #[cfg(test)]
 #[path = "app_bar_tests.rs"]
 mod tests;

@@ -13,7 +13,10 @@ autotests = false
 workspace = true
 
 [features]
-default = ["usage-stats", "solidcore", "mesh-convert", "cadir"]
+default = ["usage-stats", "render-workspace", "solidcore", "mesh-convert", "cadir"]
+# Integrated Render workspace GPU path-tracer backend. Off in embedded CAD builds that use the
+# host application's own renderer.
+render-workspace = ["solidcraft-gpu/path-tracer"]
 # solidcore, the kernel we ship (crates/kernel's `solidcore`); off in the kernel stub build
 # (`cargo xtask kernel-stub`, docs/design/kernel-layer.md §3).
 solidcore = ["solidcraft-kernel/solidcore", "solidcraft-engine-app/solidcore"]
@@ -73,7 +76,7 @@ solidcraft-ui-text-macros = { workspace = true }
 solidcraft-theme = { workspace = true }
 egui = { workspace = true }
 egui-wgpu = { workspace = true }
-solidcraft-gpu = { workspace = true }
+solidcraft-gpu = { workspace = true, default-features = false }
 solidcraft-space-mouse = { workspace = true, features = ["serde"] }
 serde = { workspace = true }
 serde_json = { workspace = true }

@@ -2519,7 +2519,7 @@ fn eval_math_fn(name: &str, args: &[f64]) -> Result<f64, String> {
     }
 }
 
-pub(crate) fn parameters_from_session(session: &Session) -> Vec<ParamSummary> {
+pub fn parameters_from_session(session: &Session) -> Vec<ParamSummary> {
     let defs: Vec<solidcraft_doc::expr::ParamDef> = session
         .doc
         .params
@@ -2553,7 +2553,7 @@ pub(crate) fn parameters_from_session(session: &Session) -> Vec<ParamSummary> {
     out
 }
 
-pub(crate) fn features_from_session(session: &Session) -> Vec<FeatureSummary> {
+pub fn features_from_session(session: &Session) -> Vec<FeatureSummary> {
     let marker = session.doc.marker;
     let results = &session.model.results;
     session
@@ -2578,12 +2578,12 @@ pub(crate) fn features_from_session(session: &Session) -> Vec<FeatureSummary> {
         .collect()
 }
 
-pub(crate) fn components_from_session(session: &Session) -> Vec<ComponentSummary> {
+pub fn components_from_session(session: &Session) -> Vec<ComponentSummary> {
     session.doc.components.iter().map(|c| ComponentSummary { id: c.id, name: c.name.clone(), parent: c.parent }).collect()
 }
 
 /// The material areas of all sketches that close at least one region.
-pub(crate) fn sketch_areas_si_from_session(session: &mut Session) -> Vec<SketchAreaSi> {
+pub fn sketch_areas_si_from_session(session: &mut Session) -> Vec<SketchAreaSi> {
     session.model.evaluate(&session.doc);
     let base_state = session.model.state();
     let state = session.world_state().unwrap_or(base_state);
@@ -2754,7 +2754,7 @@ fn outline_si(l: &cad_values::Loop2) -> Option<OutlineSi> {
     Some(OutlineSi { start, segs })
 }
 
-pub(crate) fn bodies_si_from_session(session: &mut Session) -> Vec<BodyTessSi> {
+pub fn bodies_si_from_session(session: &mut Session) -> Vec<BodyTessSi> {
     session.model.evaluate(&session.doc);
     let base_state = session.model.state();
     let state = session.world_state().unwrap_or_else(|_| base_state.clone());

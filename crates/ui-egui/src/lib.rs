@@ -973,10 +973,26 @@ pub struct HostWorkspace {
     pub tabs: String,
 }
 
+/// Optional host-controlled dropdown switcher placed immediately beside the Workspace switcher
+/// in the main ribbon.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct HostSecondarySwitcher {
+    pub name: String,
+    pub caption: String,
+    pub icon: String,
+    pub tip: String,
+    pub open: bool,
+}
+
 impl SolveApp {
     /// Takes any pending host workspace switch requested from the workspace switcher menu.
     pub fn take_host_workspace_request(&mut self) -> Option<String> {
         self.pending_host_workspace.take()
+    }
+
+    /// Takes the anchor rect if the host secondary ribbon switcher was clicked this frame.
+    pub fn take_host_secondary_switcher_click(&mut self) -> Option<egui::Rect> {
+        self.host_secondary_switcher_clicked.take()
     }
 }
 
@@ -1010,6 +1026,10 @@ pub struct SolveApp {
     pub host_workspaces: Vec<HostWorkspace>,
     /// Pending host workspace id chosen from the workspace switcher menu.
     pub(crate) pending_host_workspace: Option<String>,
+    /// Optional host-provided secondary dropdown switcher rendered beside the Workspace switcher.
+    pub host_secondary_switcher: Option<HostSecondarySwitcher>,
+    /// Anchor rect recorded when the host secondary switcher is clicked.
+    pub(crate) host_secondary_switcher_clicked: Option<egui::Rect>,
     /// Height reserved directly beneath the main ribbon for a host-drawn sub-ribbon strip.
     pub(crate) embed_sub_ribbon_height: f32,
     pub session: Session,
@@ -1829,6 +1849,8 @@ impl SolveApp {
             host_fonts: false,
             host_workspaces: Vec::new(),
             pending_host_workspace: None,
+            host_secondary_switcher: None,
+            host_secondary_switcher_clicked: None,
             embed_sub_ribbon_height: 0.0,
             home: home::HomeState::default(),
             parts_library: parts_library::LibraryState::default(),
@@ -1997,32 +2019,36 @@ impl SolveApp {
         self.viewport.gpu_preparing = false;
         self.viewport.tess_ready = tess_ready;
         self.viewport.draw_stats = Some(stats);
-        // The device's own limits (what it was created with), not the adapter's: uploads are split
-        // at the device's buffer size.
-        self.render_workspace.geometry_budget = render_workspace::geometry_budget(rs.device.limits().max_buffer_size, cfg!(target_arch = "wasm32"));
-        render_workspace::invalidate_scene(self);
-        let (samples, has_depth) = self.viewport.gpu.map_or((1, false), |g| (g.samples.max(1), g.depth.is_some()));
-        self.render_workspace.host = match render_workspace::host_executor(rs.device.limits().max_texture_dimension_2d, has_depth, samples) {
-            Ok(executor) => Some(executor),
-            Err(error) => {
-                self.set_status(error, true);
-                None
+        // Embedded hosts supply their own renderer and AI integrations; skip initializing the
+        // standalone render workspace and background path-tracer device.
+        if !self.embed_editor {
+            // The device's own limits (what it was created with), not the adapter's: uploads are split
+            // at the device's buffer size.
+            self.render_workspace.geometry_budget = render_workspace::geometry_budget(rs.device.limits().max_buffer_size, cfg!(target_arch = "wasm32"));
+            render_workspace::invalidate_scene(self);
+            let (samples, has_depth) = self.viewport.gpu.map_or((1, false), |g| (g.samples.max(1), g.depth.is_some()));
+            self.render_workspace.host = match render_workspace::host_executor(rs.device.limits().max_texture_dimension_2d, has_depth, samples) {
+                Ok(executor) => Some(executor),
+                Err(error) => {
+                    self.set_status(error, true);
+                    None
+                }
+            };
+            #[cfg(all(not(target_arch = "wasm32"), feature = "render-workspace"))]
+            {
+                let adapter = rs.adapter.clone();
+                let key = render_workspace::adapter_key(&adapter.get_info());
+                // Next to the graphics settings: a setup that stops the app is not run again by itself.
+                let marker = self.services.graphics_path.as_deref().map(|p| std::path::Path::new(p).with_file_name(render_workspace::SETUP_MARKER));
+                self.render_workspace.watch_setup(marker);
+                // Safe graphics mode never sets up the GPU path tracer.
+                if safe_graphics::path_tracer(self) {
+                    self.render_workspace.defer_path_host(key, move || solidcraft_gpu::path::host_on_adapter(&adapter).map_err(|e| e.to_string()));
+                }
             }
-        };
-        #[cfg(not(target_arch = "wasm32"))]
-        {
-            let adapter = rs.adapter.clone();
-            let key = render_workspace::adapter_key(&adapter.get_info());
-            // Next to the graphics settings: a setup that stops the app is not run again by itself.
-            let marker = self.services.graphics_path.as_deref().map(|p| std::path::Path::new(p).with_file_name(render_workspace::SETUP_MARKER));
-            self.render_workspace.watch_setup(marker);
-            // Safe graphics mode never sets up the GPU path tracer.
-            if safe_graphics::path_tracer(self) {
-                self.render_workspace.defer_path_host(key, move || solidcraft_gpu::path::host_on_adapter(&adapter).map_err(|e| e.to_string()));
-            }
+            render_workspace::sync_backend(self);
+            ai_connect::tick(self);
         }
-        render_workspace::sync_backend(self);
-        ai_connect::tick(self);
         let info = rs.adapter.get_info();
         self.help.gpu = Some(format!("{} ({:?}, {:?})", info.name.trim(), info.backend, info.device_type));
         self.viewport.adapter = format!("{:?} · {}", info.backend, info.name);
@@ -5937,7 +5963,9 @@ impl SolveApp {
         // A plugin screen with the keys takes them before any shortcut sees them.
         plugin_screens::tick(self, ctx, fresh_input);
         if fresh_input {
-            render_ui::focus_shortcut(self, ctx);
+            if !self.embed_editor {
+                render_ui::focus_shortcut(self, ctx);
+            }
             sketch_modify_ui::tab_between_picks(self, ctx);
         }
         // Sleep/wake often skips frames without a device-lost signal; refresh egui GPU textures
@@ -5953,12 +5981,16 @@ impl SolveApp {
         forms_prototype::background_tick(self, ctx);
         dialogs_save_mesh::tick_wait(self, ctx);
         dialogs_save_mesh::tick_app_exit(self, ctx);
-        easyprint_ui::tick(self, ctx);
-        render_workspace::sync_backend(self);
-        render_workspace::tick(self, ctx);
+        if !self.embed_editor {
+            easyprint_ui::tick(self, ctx);
+            render_workspace::sync_backend(self);
+            render_workspace::tick(self, ctx);
+        }
         parts_library::tick(self, ctx);
         file_load::tick(self, ctx);
-        dialogs_insert_drawing::tick(self);
+        if !self.embed_editor {
+            dialogs_insert_drawing::tick(self);
+        }
         save_job::tick(self, false);
         also_export::tick(self, ctx);
         verify_job::tick(self);
@@ -5996,7 +6028,9 @@ impl SolveApp {
         }
         prefs::apply(self, ctx);
         library_places::sync(self, ctx);
-        control_switch::tick(self, ctx.input(|i| i.time), Some(ctx));
+        if !self.embed_editor {
+            control_switch::tick(self, ctx.input(|i| i.time), Some(ctx));
+        }
         self.apply_look(ctx);
         self.publish_tab_accent(ctx);
         if !self.fitted {
@@ -6029,17 +6063,23 @@ impl SolveApp {
         if !self.synthetic.is_empty() || !self.held_click.is_empty() || self.pointers.has_held_tool_tap() {
             ctx.request_repaint();
         }
-        issue_report::tick(self, ctx);
-        tickets::tick(self, ctx);
+        if !self.embed_editor {
+            issue_report::tick(self, ctx);
+            tickets::tick(self, ctx);
+        }
         self.collect_screenshots(ctx);
-        self.issue_screenshots(ctx);
+        if !self.embed_editor {
+            self.issue_screenshots(ctx);
+        }
         if fresh_input && self.issue_report.draft.is_none() && self.file_picker.is_none() && !self.toolbar_custom.app_bar_customizing {
             // Completion owns its keys before either CAD shortcuts or text editors see them.
             panel_runtime::reserve_host_input(self, ctx);
             if !keymap::capturing(self) {
                 expression_complete::begin_frame(ctx);
             }
-            agent_chat::toggle_shortcut(self, ctx);
+            if !self.embed_editor {
+                agent_chat::toggle_shortcut(self, ctx);
+            }
             // A digit for a construction line's Length box is not a shortcut (#10258).
             if !self.preferences.workspace_follows_view || workspace::focused_sketch(self).is_some() {
                 sketch_construction::claim_typed_length(self, ctx);
@@ -6054,20 +6094,24 @@ impl SolveApp {
             // command still reaches the system clipboard.
             edit_clipboard::flush(self, ctx);
         }
-        if let Some(delay) = recovery_ui::tick(self, ctx) {
-            ctx.request_repaint_after(delay);
+        if !self.embed_editor {
+            if let Some(delay) = recovery_ui::tick(self, ctx) {
+                ctx.request_repaint_after(delay);
+            }
+            open_elsewhere::tick(self, ctx);
+            update::tick(self, ctx);
+            #[cfg(feature = "usage-stats")]
+            usage_stats::tick(self, ctx);
+            plugin_updates::tick(self, ctx);
+            workshop::tick(self, ctx);
         }
-        open_elsewhere::tick(self, ctx);
-        update::tick(self, ctx);
-        #[cfg(feature = "usage-stats")]
-        usage_stats::tick(self, ctx);
-        plugin_updates::tick(self, ctx);
-        workshop::tick(self, ctx);
         if fresh_input && self.issue_report.draft.is_none() && self.file_picker.is_none() {
             // Files dropped on the theme Import tile are themes (#8226).
             prefs::take_theme_drops(self, ctx);
-            // Files dropped on the agent chat attach to its next message instead.
-            agent_chat::take_drops(self, ctx);
+            if !self.embed_editor {
+                // Files dropped on the agent chat attach to its next message instead.
+                agent_chat::take_drops(self, ctx);
+            }
             // Files dropped on the tab bar open in tabs of their own there.
             #[cfg(not(target_arch = "wasm32"))]
             documents::take_file_drops(self, ctx);

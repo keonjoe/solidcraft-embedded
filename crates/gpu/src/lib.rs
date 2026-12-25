@@ -9,10 +9,10 @@
 
 #[cfg(not(target_arch = "wasm32"))]
 pub mod env;
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(not(target_arch = "wasm32"), feature = "path-tracer"))]
 pub mod path;
 
-#[cfg(not(target_arch = "wasm32"))]
+#[cfg(all(not(target_arch = "wasm32"), feature = "path-tracer"))]
 pub mod wavefront;
 
 #[cfg(test)]

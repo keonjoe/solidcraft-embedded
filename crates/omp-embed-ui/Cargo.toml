@@ -1,0 +1,22 @@
+[package]
+name = "solidcraft-embed-ui"
+description = "Embedded egui SolveApp editor host, icon set, and theme bridge for SolidCraft"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+egui = { workspace = true }
+egui-wgpu = { workspace = true }
+serde_json = { workspace = true }
+solidcraft-doc = { workspace = true, features = ["solidcore", "mesh-convert"] }
+solidcraft-embed = { path = "../omp-embed" }
+solidcraft-engine = { workspace = true, default-features = false, features = ["solidcore", "mesh-convert", "cadir"] }
+solidcraft-engine-app = { workspace = true, features = ["solidcore"] }
+solidcraft-look = { workspace = true }
+solidcraft-theme = { workspace = true }
+solidcraft-ui-egui = { workspace = true, default-features = false, features = ["solidcore", "mesh-convert", "cadir", "mas"] }
+solidcraft-ui-kit = { workspace = true }
+
+[lints]
+workspace = true

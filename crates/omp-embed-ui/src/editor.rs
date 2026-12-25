@@ -6,10 +6,10 @@
 
 use serde_json::{Value, json};
 use solidcraft_engine::Session;
-use solidcraft_ui_egui::{HostWorkspace, Services, SolveApp};
+use solidcraft_ui_egui::{HostSecondarySwitcher, HostWorkspace, Services, SolveApp};
 use std::sync::Arc;
 
-use crate::host::{
+use solidcraft_embed::host::{
     BodyTessSi, ComponentSummary, FeatureSummary, JointSummarySi, ParamSummary, SketchAreaSi, SolidCraftHost,
 };
 
@@ -170,6 +170,16 @@ impl EmbeddedCadEditor {
         self.app.take_host_workspace_request()
     }
 
+    /// Configures an optional host secondary dropdown switcher rendered beside the Workspace switcher.
+    pub fn set_host_secondary_switcher(&mut self, switcher: Option<HostSecondarySwitcher>) {
+        self.app.host_secondary_switcher = switcher;
+    }
+
+    /// Takes the anchor rect if the host secondary switcher was clicked this frame.
+    pub fn take_host_secondary_switcher_click(&mut self) -> Option<egui::Rect> {
+        self.app.take_host_secondary_switcher_click()
+    }
+
     /// Render the full embedded SolidCraft editor (ribbon, browser, timeline, 3D viewport, dialogs)
     /// inside `ui`. Returns `true` if the document changed during this frame. The host's egui style
     /// and zoom stay as they are.
@@ -318,32 +328,32 @@ impl EmbeddedCadEditor {
 
     /// Extract evaluated bodies in SI units directly from the live embedded editor session.
     pub fn bodies_si(&mut self) -> Vec<BodyTessSi> {
-        crate::host::bodies_si_from_session(&mut self.app.session)
+        solidcraft_embed::host::bodies_si_from_session(&mut self.app.session)
     }
 
     /// Extract assembly joints in SI units directly from the live embedded editor session.
     pub fn joints_si(&self) -> Vec<JointSummarySi> {
-        crate::assembly::joints_si(&self.app.session)
+        solidcraft_embed::assembly::joints_si(&self.app.session)
     }
 
     /// Extract user parameters in SI units directly from the live embedded editor session.
     pub fn parameters(&self) -> Vec<ParamSummary> {
-        crate::host::parameters_from_session(&self.app.session)
+        solidcraft_embed::host::parameters_from_session(&self.app.session)
     }
 
     /// The material areas of the sketches that close at least one region (metres).
     pub fn sketch_areas_si(&mut self) -> Vec<SketchAreaSi> {
-        crate::host::sketch_areas_si_from_session(&mut self.app.session)
+        solidcraft_embed::host::sketch_areas_si_from_session(&mut self.app.session)
     }
 
     /// Extract timeline feature summaries.
     pub fn features(&self) -> Vec<FeatureSummary> {
-        crate::host::features_from_session(&self.app.session)
+        solidcraft_embed::host::features_from_session(&self.app.session)
     }
 
     /// Extract assembly component summaries.
     pub fn components(&self) -> Vec<ComponentSummary> {
-        crate::host::components_from_session(&self.app.session)
+        solidcraft_embed::host::components_from_session(&self.app.session)
     }
 
     /// Build a temporary headless [`SolidCraftHost`] clone of the current document for export/conversion.
