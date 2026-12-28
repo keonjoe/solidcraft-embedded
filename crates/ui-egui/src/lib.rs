@@ -1022,6 +1022,11 @@ pub struct SolveApp {
     /// The host page installs the fonts, with faces for the kit's weight families
     /// (`ui_kit::type_face`). Installing fonts here would replace the host's own.
     pub host_fonts: bool,
+    /// The host has its own command search, so the ribbon's closed search field is left out. The
+    /// palette still opens from its shortcut.
+    pub host_hides_search: bool,
+    /// Names that the host gives to ribbon tabs, as `(tab key, name)`: `("MODEL", "Solid")`.
+    pub host_tab_names: Vec<(String, String)>,
     /// Host-provided workspace entries shown alongside Design in the workspace switcher menu.
     pub host_workspaces: Vec<HostWorkspace>,
     /// Pending host workspace id chosen from the workspace switcher menu.
@@ -1847,6 +1852,8 @@ impl SolveApp {
             embedded: false,
             embed_editor: false,
             host_fonts: false,
+            host_hides_search: false,
+            host_tab_names: Vec::new(),
             host_workspaces: Vec::new(),
             pending_host_workspace: None,
             host_secondary_switcher: None,

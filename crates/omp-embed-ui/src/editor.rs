@@ -45,6 +45,7 @@ impl EmbeddedCadEditor {
     /// Create a new embedded SolidCraft editor with a blank document.
     pub fn new(render_state: Option<&egui_wgpu::RenderState>) -> Self {
         solidcraft_engine_app::install();
+        crate::icons::install_embed_look();
         solidcraft_look::install_tables();
         let session = solidcraft_engine_app::session();
         Self::from_session(session, render_state)
@@ -56,6 +57,7 @@ impl EmbeddedCadEditor {
         render_state: Option<&egui_wgpu::RenderState>,
     ) -> Result<Self, String> {
         solidcraft_engine_app::install();
+        crate::icons::install_embed_look();
         solidcraft_look::install_tables();
         let doc: solidcraft_doc::Document =
             serde_json::from_str(design_json).map_err(|e| format!("parse SolidCraft design: {e}"))?;
@@ -67,11 +69,11 @@ impl EmbeddedCadEditor {
     fn from_session(session: Session, render_state: Option<&egui_wgpu::RenderState>) -> Self {
         let mut app = SolveApp::new(session, Services::default());
         configure_embedded_app(&mut app);
-        // Middle drag orbits, with Shift it pans and with Ctrl it zooms; right drag orbits too, for
-        // pointers without a middle button.
+        // Middle drag orbits, with Shift it pans and with Ctrl it zooms; right drag pans, as in the
+        // host's other 3D views.
         app.preferences.nav = "creo".to_owned();
         app.preferences.middle_double_click = "fit".to_owned();
-        app.preferences.nav_button_map.insert("right".to_owned(), "orbit".to_owned());
+        app.preferences.nav_button_map.insert("right".to_owned(), "pan".to_owned());
         let wgpu_bound = if let Some(rs) = render_state {
             app.set_wgpu_split(rs, 24, 0, 4);
             true
@@ -366,6 +368,9 @@ impl EmbeddedCadEditor {
 fn configure_embedded_app(app: &mut SolveApp) {
     app.embed_editor = true;
     app.host_fonts = true;
+    // The host has its own command search, and its own "Model" tab above this ribbon.
+    app.host_hides_search = true;
+    app.host_tab_names = vec![("MODEL".to_owned(), "Solid".to_owned())];
     app.custom_titlebar = false;
     app.home.open = false;
     app.preferences.ai_features = false;

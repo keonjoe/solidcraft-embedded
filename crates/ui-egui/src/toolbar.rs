@@ -1424,7 +1424,11 @@ fn paint_persistent_ribbon(app: &SolveApp, ui: &egui::Ui, paints: Vec<Persistent
 /// A ribbon tab's name wherever the tab is named (its tab, the toolbar's menu, Preferences): the
 /// name the person gave it in Customize Toolbar's saved settings, else its own [`ribbon_label`].
 pub(crate) fn tab_title(app: &SolveApp, tab: &str) -> String {
-    app.toolbar_custom.tab_names.get(tab).cloned().unwrap_or_else(|| ribbon_label(app, tab))
+    if let Some(name) = app.toolbar_custom.tab_names.get(tab) {
+        return name.clone();
+    }
+    let host = app.host_tab_names.iter().find(|(key, _)| key == tab);
+    host.map_or_else(|| ribbon_label(app, tab), |(_, name)| name.clone())
 }
 
 /// Ribbon headings use the translated labels, with normal word casing instead of registry caps.
@@ -1472,7 +1476,7 @@ fn ribbon_tabs(app: &mut SolveApp, ui: &mut egui::Ui, row: Rect) -> Option<bool>
     let render = crate::render_workspace::active(app);
     // The application bar may hold the search field instead ([`HeaderLayout`]): the tabs then
     // run to the row's end.
-    let in_ribbon = !search_in_header(app);
+    let in_ribbon = !search_in_header(app) && !app.host_hides_search;
     let job_labels = [app.tr_label("Render").to_string(), app.tr_label("Cancel").to_string()];
     let jobs: Vec<(&str, &str, Result<(), String>)> = if render {
         RENDER_JOBS.iter().zip(&job_labels).map(|(id, label)| (*id, label.as_str(), crate::render_workspace::job_ready(app, id))).collect()

@@ -12,6 +12,8 @@ pub use solidcraft_ui_egui::{HostSecondarySwitcher, HostWorkspace};
 
 /// Synchronize `solidcraft-theme` dark/light mode and ensure the icon and look tables are installed.
 pub fn sync_theme(is_dark: bool) {
+    // First installation wins: this crate's icons go in before the look's other tables.
+    icons::install_embed_look();
     solidcraft_look::install_tables();
     solidcraft_theme::set_dark(is_dark);
 }

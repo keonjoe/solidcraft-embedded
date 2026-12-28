@@ -74,6 +74,9 @@ pub struct FeatureSummary {
     /// Why the feature could not be built.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub error: Option<String>,
+    /// What the feature warns about although it was built.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
 }
 
 /// Summary of one SolidCraft assembly component.
@@ -2564,6 +2567,7 @@ pub fn features_from_session(session: &Session) -> Vec<FeatureSummary> {
         .map(|(idx, f)| {
             let rolled_back = marker.is_some_and(|m| idx >= m);
             let error = results.get(idx).and_then(|r| r.error.as_ref()).map(ToString::to_string);
+            let warning = results.get(idx).and_then(|r| r.warning.as_ref()).map(ToString::to_string);
             FeatureSummary {
                 index: idx,
                 id: f.id,
@@ -2573,6 +2577,7 @@ pub fn features_from_session(session: &Session) -> Vec<FeatureSummary> {
                 rolled_back,
                 has_error: error.is_some(),
                 error,
+                warning,
             }
         })
         .collect()
