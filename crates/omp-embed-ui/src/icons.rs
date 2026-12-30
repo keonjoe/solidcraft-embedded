@@ -1046,12 +1046,52 @@ fn draw_breadcrumb(p: &Painter, c: Pos2, col: Color32) {
     p.line_segment([pos2(c.x + 2.0, c.y), pos2(c.x - 2.0, c.y + 3.5)], s);
 }
 
-fn draw_axis_tip(p: &Painter, _center: Pos2, name: &str, _dir: [f64; 3], tip: Pos2, _depth: f64, hovered: bool, t: Tokens, scale: f32) {
-    let r = (9.0 * scale).max(6.0);
-    let fill = if hovered { t.accent } else { t.panel };
-    p.circle_filled(tip, r, fill);
-    p.circle_stroke(tip, r, Stroke::new(1.0, t.border));
-    p.text(tip, egui::Align2::CENTER_CENTER, name, egui::FontId::proportional(10.0 * scale), t.text);
+fn draw_axis_tip(p: &Painter, center: Pos2, name: &str, dir: [f64; 3], tip: Pos2, depth: f64, hovered: bool, t: Tokens, scale: f32) {
+    let col = if dir[0] != 0.0 {
+        t.axis_x
+    } else if dir[1] != 0.0 {
+        t.axis_y
+    } else {
+        t.axis_z
+    };
+    let positive = !name.starts_with('-');
+    let r = if positive { (9.5 * scale).max(6.0) } else { (7.5 * scale).max(5.5) };
+    let delta = tip - center;
+    let dist = delta.length();
+    if dist > r {
+        let dir_2d = delta / dist;
+        let end = tip - dir_2d * r;
+        let line_w = if positive { 2.4 * scale } else { 1.6 * scale };
+        let line_col = if positive {
+            if depth < -0.05 { col.gamma_multiply(0.65) } else { col }
+        } else {
+            col.gamma_multiply(if depth < -0.05 { 0.45 } else { 0.65 })
+        };
+        p.line_segment([center, end], Stroke::new(line_w, line_col));
+    }
+    let lum = 0.299 * f32::from(col.r()) + 0.587 * f32::from(col.g()) + 0.114 * f32::from(col.b());
+    let on_col = if lum > 150.0 { Color32::from_rgb(0x18, 0x1A, 0x1E) } else { Color32::WHITE };
+    let label = name.to_uppercase();
+    if positive {
+        let fill = if depth < -0.05 && !hovered { col.gamma_multiply(0.75) } else { col };
+        let stroke = if hovered {
+            Stroke::new(1.8 * scale, t.text)
+        } else {
+            Stroke::new(1.0 * scale, t.border.gamma_multiply(0.6))
+        };
+        p.circle(tip, r, fill, stroke);
+        p.text(tip, egui::Align2::CENTER_CENTER, label, egui::FontId::proportional(10.5 * scale), on_col);
+    } else {
+        let fill = if hovered { col } else { t.panel.gamma_multiply(0.92) };
+        let stroke = if hovered {
+            Stroke::new(1.8 * scale, t.text)
+        } else {
+            Stroke::new(1.5 * scale, col.gamma_multiply(if depth < -0.05 { 0.65 } else { 0.9 }))
+        };
+        let txt_col = if hovered { on_col } else { col };
+        p.circle(tip, r, fill, stroke);
+        p.text(tip, egui::Align2::CENTER_CENTER, label, egui::FontId::proportional(9.0 * scale), txt_col);
+    }
 }
 
 fn draw_pointer(p: &Painter, tip: Pos2) {
@@ -1071,7 +1111,7 @@ static GLYPHS: Glyphs = Glyphs {
     cross: draw_cross,
     breadcrumb: draw_breadcrumb,
     axis_tip: draw_axis_tip,
-    axis_radius: 10.0,
+    axis_radius: 12.0,
     pointer: draw_pointer,
     brand_mark: draw_brand_mark,
 };
